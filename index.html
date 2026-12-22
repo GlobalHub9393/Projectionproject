@@ -947,9 +947,9 @@ async function loadCompany(){
  return companyState;
 }
 function repComp(metrics){
- const vals={ppv:metrics.ppv,aia_posted:metrics.aia_posted,protectadvantage_rate:metrics.protectadvantage_rate,
- premium_loading_rate:metrics.premium_loading_rate,accessory_revenue:metrics.accessory_revenue,acc_per_opp:metrics.acc_per_opp,
- upgrades:metrics.upgrades,connected_devices:metrics.connected_devices??metrics.data,aia_close:metrics.aia_close,htp_close:metrics.htp_close??0};
+ const vals={ppv:metrics.ppv??0,aia_posted:metrics.aia_posted??0,protectadvantage_rate:metrics.protectadvantage_rate??0,
+ premium_loading_rate:metrics.premium_loading_rate??0,accessory_revenue:metrics.accessory_revenue??0,acc_per_opp:metrics.acc_per_opp??0,
+ upgrades:metrics.upgrades??0,connected_devices:metrics.connected_devices??metrics.data??0,aia_close:metrics.aia_close??0,htp_close:metrics.htp_close??0};
  return calculateSeller('december',k=>vals[k]);
 }
 function storeCardHtml(row,rank){
