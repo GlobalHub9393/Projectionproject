@@ -61,17 +61,155 @@ body.dark .holiday-card{color:var(--board-ink)}
 .standalone-dialog-bar{padding:.5rem .85rem;background:#10293d;color:white;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
 #closeStandalone{min-height:44px;color:white;background:transparent;border:1px solid #9db9c8;border-radius:.5rem;padding:.35rem .75rem;cursor:pointer}
 #standaloneFrame{width:100%;height:100%;border:0;display:block;background:#f1f5f6}
-</style></head><body><header><div class="wrap"><div class="brand"><i></i>Store Pulse<small>PERFORMANCE WORKSPACE</small></div><nav><button class="active" data-page="home">Overview</button><button data-page="team">Team</button><button data-page="history">History</button></nav><button aria-label="Toggle dark mode" class="iconbtn" id="theme">◐</button><button class="iconbtn" id="fun" aria-pressed="false">Fun</button><button class="iconbtn" id="other" title="Other location">↗</button></div></header><main class="wrap shell"><div class="hero"><div><div class="eyebrow" id="location">Cinnaminson · Store Pulse</div><h1 id="title">December 2026</h1><p class="muted" id="subtitle">Connecting to live data…</p></div><div class="toolbar"><span class="tag" id="status">Connecting</span><button class="btn" id="refresh">Refresh</button></div></div><div class="notice" hidden="" id="error"></div><section id="home"><div class="notice" id="pending">December goals and commission rules are pending. No estimates or attainment until confirmed.</div><div class="grid" id="cards"></div><section class="panel standalone-entry" aria-labelledby="standalone-entry-title"><div><h2 id="standalone-entry-title">Commission calculator</h2><p class="muted">Enter your own numbers to estimate December seller pay.</p></div><button class="btn primary" id="openStandalone" type="button">Open calculator</button></section><div class="split"><div class="panel"><h2>Team at a glance</h2><div class="repgrid" id="reps"></div><p class="foot">Rep results and official location totals are separate. Do not sum cross-store rep activity into the store report.</p></div><div class="panel"><h2>December focus</h2><div id="focus"><p><b>AIA Close · Protection · Premium</b></p><p class="muted">Lead with the full solution. November's biggest attachment opportunities.</p><p><b>Build every quote</b></p><p class="muted">Accessory value, internet eligibility, and connected devices.</p></div></div></div><div class="panel"><div class="toolbar"><h2 style="margin:0">Store metrics</h2><span class="push muted" id="storeLabel"></span></div><div id="storeTable"></div></div></section><section hidden id="holidayPage"><div class="holiday-board" id="holidayBoard"></div></section><section hidden="" id="team"><div class="panel"><div class="toolbar"><h2 style="margin:0">Team scoreboard</h2><select aria-label="Rep" class="push" id="repSelect"><option value="all">All reps</option></select></div><div id="teamTable"></div><div class="notice" id="repComp" style="margin-top:15px">Commission rules pending.</div></div></section><section id="repPage" hidden><div class="panel" id="repPageContent"></div></section><section hidden="" id="history"><div class="panel" id="explorerPanel"><div class="explorer-head"><div><div class="eyebrow">Pulse Intelligence</div><h2>Performance, in perspective.</h2><p class="muted">Choose a person, compare periods, explore trends or model earnings. No typing needed.</p></div><span class="tag" id="exCoverage">Loading archive…</span></div><div aria-label="Analysis tools" class="pi-tabs" id="piTabs"><button data-view="performance">Performance</button><button class="active" data-view="compare">Compare</button><button data-view="trend">Trends</button><button data-view="whatif">What If</button><button data-view="archives">Archives</button><button data-view="search">Raw search</button></div><p class="exstatus" id="exStatus" role="status"></p><div id="piWorkspace"></div></div><div hidden="" id="rawWorkspace"><div class="panel"><div class="eyebrow">Search workspace</div><h2>Find a performance record · tap to open</h2><p class="muted">Search by person, location, metric, month, or source. Search the archive or tap a result to open its full monthly scorecard.</p><input aria-label="Search history" class="search" id="query" placeholder="Try: Gio November AIA, Cinnaminson trade, TJ CSAT"/><div class="toolbar"><div class="field"><label for="period">Month</label><select id="period"><option value="all">All saved months</option></select></div><div class="field"><label for="person">Subject</label><select id="person"><option value="all">Everyone / stores</option></select></div><div class="field"><label for="metric">KPI</label><select id="metric"><option value="all">All metrics</option></select></div><div class="field"><label for="sort">Sort by</label><select id="sort"><option value="recent">Newest first</option><option value="old">Oldest first</option><option value="name">Subject</option><option value="high">Highest value (one KPI)</option><option value="low">Lowest value (one KPI)</option></select></div></div><div class="toolbar"><button class="btn" id="clear">Clear filters</button><button class="btn" id="export">Export results CSV</button><span class="push muted" id="resultCount"></span></div><div id="results"></div></div><div class="split"><div class="panel"><h2>Compare / trend</h2><p class="muted">Choose one KPI to compare matching records. Rates are never summed or averaged automatically.</p><div class="empty" id="trend">Select a KPI.</div></div><div class="panel"><h2>Daily snapshots</h2><p class="muted">Select a month and one subject to see saved month-to-date checkpoints, not daily sales.</p><div class="empty" id="snapshots">Select a month and subject.</div></div></div></div></section><footer class="foot">Store Pulse · mySUCCESS actuals · Estimates are not official payroll.</footer></main><div class="rep-dock" id="repDock" role="navigation" aria-label="Quick store and rep navigation"><button data-quick="store" class="active">Cinnaminson</button><button data-quick="gio">Gio</button><button data-quick="gage">Gage</button><button data-quick="tj">TJ</button></div><dialog class="exdialog" id="exDetail"><div class="toolbar no-print"><span class="eyebrow">Historical scorecard</span><button class="btn push ex-small" id="exPrint">Print</button><button class="btn ex-small" id="exClose">Close ×</button></div><div id="exDetailBody"></div></dialog><script>
-'use strict';const URL='https://uwomiirfvllcafijmkmk.supabase.co',KEY='sb_publishable_UMb8Nb5DG0w1dv9h5W5-2Q_0PinuBV4';const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const defs=[['ppv','PPV / Voice','count','voice activation new lines'],['ppv_close','PPV Close','pct','voice conversion'],['protectadvantage_rate','Insurance','pct','protection protect advantage pa'],['nextup_rate','Next Up','pct','nextup anytime'],['premium_loading_rate','Premium','pct','premium unlimited loading'],['aia_posted','AIA Posted','count','internet air posted'],['aia_gross','AIA Gross Adds','count','internet air gross adds'],['aia_submits','AIA Submitted','count','submissions'],['aia_close','AIA Close','pct','internet conversion'],['accessory_revenue','Accessory Revenue','money','accessories acc rev'],['acc_per_opp','Accessory Rev/OPP','money','accessories per opportunity'],['upgrades','Upgrades','count','upgrade'],['connected_devices','Connected Devices','count','data tablet watch'],['htp','HTP','count','home tech protection'],['htp_close','HTP Close','pct','home tech attachment'],['csat','CSAT','pct','customer satisfaction'],['opps','Opportunities','count','opp count'],['traffic','Traffic','count','visits'],['aia_green_checks','AIA Green Checks','count','eligible internet'],['trade_rate','Trade-In','pct','trade attachment']];const D=Object.fromEntries(defs.map(a=>[a[0],a]));const S={month:'2026-12',months:[],people:[],store:{},reps:[],goals:[],comp:{},config:{},history:[],snapshots:[],local:'cin',page:'home',filtered:[],historyLoaded:false};const BM=[{rep_id:'vikash',display_name:'Kash'},{rep_id:'sophia',display_name:'Sophia'},{rep_id:'kayla',display_name:'Kayla'}];const money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});const fmt=(k,v)=>v==null||v===''||!Number.isFinite(Number(v))?'—':D[k]?.[2]==='pct'?Number(v).toLocaleString('en-US',{maximumFractionDigits:2})+'%':D[k]?.[2]==='money'?money(v):Number(v).toLocaleString('en-US',{maximumFractionDigits:2});const ratio=(a,b)=>a!=null&&Number(b)>0?100*Number(a)/Number(b):null;const normalize=r=>({...r,protectadvantage_rate:r.protectadvantage_rate??r.insurance_rate,connected_devices:r.connected_devices??r.data,aia_close:r.aia_close??ratio(r.aia_submits,r.aia_green_checks),htp_close:r.htp_close??ratio(r.htp,r.htp_eligible_opps)});const monthName=m=>new Date(m+'-15T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});async function api(path){const res=await fetch(URL+'/rest/v1/'+path,{headers:{apikey:KEY,Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('Database returned '+res.status);return res.json()}async function edge(payload){const res=await fetch(URL+'/functions/v1/store-pulse-intelligence',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({...payload})});const d=await res.json().catch(()=>({}));if(!res.ok)throw Error(d.error||'Historical service returned '+res.status);return d}function table(headers,rows){return rows.length?'<div class="tablebox"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="empty">No matching records.</div>'}function getGoal(k,id){return S.goals.find(g=>g.metric_key===k&&((id==='store'&&g.scope==='store')||(id!=='store'&&g.rep_id===id)))?.target??null}function displayPeople(){return S.local==='cin'?S.people.filter(p=>p.active):BM}function currentRow(id){return S.local==='cin'?normalize(id==='store'?S.store:S.reps.find(r=>r.rep_id===id)||{}):normalize(S.bmCurrent?.[id]||{})}function isReady(){return S.local==='cin'?!!S.months.find(x=>x.month===S.month)?.snapshot_date:!!S.bmCurrent}function showPage(page){S.page=page;['home','team','history','repPage','holidayPage'].forEach(p=>$(p).hidden=p!==page);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='history')loadHistory();if(page==='team')renderTeam();if(page==='repPage')renderRepPage();const isHoliday=page==='holidayPage';$('fun').textContent=isHoliday?'Classic':'Fun';$('fun').setAttribute('aria-pressed',String(isHoliday));if(isHoliday)renderHoliday(true);else stopHolidayParade();syncRepDock()}const defaultFocusHtml=$('focus').innerHTML;
-function renderDecemberFocus(){
- const focus=S.config.cinnaminson_december_2026_focus;
- if(S.local!=='cin'||focus?.month!==S.month){$('focus').innerHTML=defaultFocusHtml;return}
- const goals=focus.expectations;
- $('focus').innerHTML='<h3>'+esc(focus.headline)+'</h3><ol>'+focus.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol><p class="notice">'+esc(focus.opener)+'</p><p><b>'+esc(focus.source)+'</b></p><p class="muted">'+esc(goals.ppv+' PPV · '+goals.aia+' AIA · '+goals.upgrades+' upgrades · '+goals.data+' data · '+Number(goals.traffic_min).toLocaleString('en-US')+'+ expected visits')+'</p>';
+
+/* Phase 1 coaching layer */
+.huddle-panel{border-top:5px solid var(--accent)}
+.huddle-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.huddle-head h2{font-size:26px;margin:2px 0}
+.huddle-days{font-size:15px;font-weight:800;background:var(--soft);color:var(--accent);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.huddle-gaps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.huddle-gap{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.huddle-gap b{display:block;font-size:24px;letter-spacing:-.04em;white-space:nowrap}
+.huddle-gap span{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.huddle-gap small{display:block;margin-top:4px}
+.huddle-gap .pace-good{color:var(--green);font-weight:800}
+.huddle-gap .pace-bad{color:var(--red);font-weight:800}
+.huddle-bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}
+.huddle-bar i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.huddle-cols{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+.huddle-cols h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.huddle-change{margin:0;padding-left:18px}
+.huddle-change li{margin:5px 0}
+.huddle-shoutout{background:var(--soft);border-radius:10px;padding:11px 13px;margin-top:12px}
+.huddle-priority{border-left:4px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 14px}
+.huddle-priority b{display:block;font-size:16px}
+.huddle-priority p{margin:4px 0}
+.huddle-say{font-style:italic;color:var(--muted)}
+.coach-card{text-align:left;width:100%}
+.coach-card .coach-name{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.coach-card .coach-comp{font-size:19px;font-weight:850;color:var(--accent);white-space:nowrap}
+.coach-focus{display:block;font-weight:800;margin-top:9px}
+.coach-win,.coach-today{display:block;color:var(--muted);font-size:13px;margin-top:5px}
+.coach-mult{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--accent)}
+.coach-mult.max{background:#dff3e4;color:#14663d}
+.coach-mult.low{background:#fbe7e1;color:#9c3a26}
+body.dark .coach-mult.max{background:#173d2a;color:#8bd6aa}
+body.dark .coach-mult.low{background:#4a2620;color:#ff9e8c}
+.rc-coach{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:14px 16px;margin:0 0 16px;background:var(--soft)}
+.rc-coach h3{font-size:19px;margin:2px 0 6px}
+.rc-coach p{margin:5px 0}
+.rc-presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+@media(max-width:740px){.huddle-gaps{grid-template-columns:repeat(2,minmax(0,1fr))}.huddle-cols{grid-template-columns:1fr}}
+/* Fun mode, actually fun */
+.fun-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:12px}
+.fun-snow i{position:absolute;top:-12px;color:#fff;text-shadow:0 1px 3px #7aa7b8;animation:fun-fall linear infinite}
+@keyframes fun-fall{to{transform:translateY(120vh) rotate(340deg)}}
+.fun-confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.fun-confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:fun-confetti-fall 2.6s ease-in forwards}
+@keyframes fun-confetti-fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
+.fun-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 14px}
+.fun-card{background:#fffdf5;border:1px solid var(--board-line);border-radius:12px;padding:14px;min-width:0}
+.fun-card h2{font:700 21px Georgia,serif;margin:0 0 8px}
+.fun-boss{margin:10px 0}
+.fun-boss-head{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.fun-health{height:16px;border-radius:8px;background:#e7ddc8;overflow:hidden;border:1px solid #d8c9a3}
+.fun-health i{display:block;height:100%;background:linear-gradient(90deg,#c72f40,#e27925,#2a9d5c);border-radius:8px;transition:width .8s ease}
+.fun-podium{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;text-align:center;margin-top:10px}
+.fun-podium div{border-radius:10px 10px 0 0;padding:10px 4px;background:#f0f4eb;border:1px solid #d8e2d4}
+.fun-podium .p1{min-height:118px;background:#fff0b0}
+.fun-podium .p2{min-height:92px}
+.fun-podium .p3{min-height:72px}
+.fun-podium b{display:block;font-size:17px}
+.fun-podium span{display:block;font-size:12px;color:#526b64}
+.fun-crown{font-size:26px;line-height:1}
+.fun-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fun-badge{font-size:12px;font-weight:800;background:#edf4e7;border:1px solid #b9d2ae;border-radius:999px;padding:5px 10px}
+.fun-challenge{font-size:18px;font-weight:800;min-height:52px}
+.fun-arena{position:relative;height:300px;border-radius:12px;background:linear-gradient(#173b38,#24584d);overflow:hidden;border:2px solid #416358;touch-action:manipulation}
+.fun-target{position:absolute;width:58px;height:58px;border-radius:50%;border:3px solid #fff;font-size:26px;font-weight:900;display:grid;place-items:center;cursor:pointer;transform:translate(-50%,-50%);animation:fun-pop .18s ease-out}
+.fun-target.green{background:#2a9d5c;color:#fff}
+.fun-target.red{background:#c72f40;color:#fff}
+.fun-target.gold{background:#f2c94c;color:#5b4300}
+@keyframes fun-pop{from{transform:translate(-50%,-50%) scale(.4)}to{transform:translate(-50%,-50%) scale(1)}}
+.fun-game-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;margin-bottom:8px}
+.fun-quest{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #e4ddc9;cursor:pointer}
+.fun-quest input{width:22px;height:22px;accent-color:#2a7547;flex:none}
+.fun-quest.done span{text-decoration:line-through;color:#7a8a80}
+.fun-xp{height:14px;border-radius:7px;background:#e7ddc8;overflow:hidden;margin:8px 0}
+.fun-xp i{display:block;height:100%;background:#2a9d5c;transition:width .4s ease}
+@media(prefers-reduced-motion:reduce){.fun-snow,.fun-confetti{display:none}.fun-target{animation:none}}
+
+</style></head><body><header><div class="wrap"><div class="brand"><i></i>Store Pulse<small>PERFORMANCE WORKSPACE</small></div><nav><button class="active" data-page="home">Overview</button><button data-page="team">Team</button><button data-page="history">History</button></nav><button aria-label="Toggle dark mode" class="iconbtn" id="theme">◐</button><button class="iconbtn" id="fun" aria-pressed="false">Fun</button><button class="iconbtn" id="other" title="Other location">↗</button></div></header><main class="wrap shell"><div class="hero"><div><div class="eyebrow" id="location">Cinnaminson · Store Pulse</div><h1 id="title">December 2026</h1><p class="muted" id="subtitle">Connecting to live data…</p></div><div class="toolbar"><span class="tag" id="status">Connecting</span><button class="btn" id="refresh">Refresh</button></div></div><div class="notice" hidden="" id="error"></div><section id="home"><section class="panel huddle-panel" aria-label="Today's huddle"><div id="huddleHome">Loading today's huddle…</div></section><div class="notice" id="pending">December goals and commission rules are pending. No estimates or attainment until confirmed.</div><div class="grid" id="cards"></div><section class="panel standalone-entry" aria-labelledby="standalone-entry-title"><div><h2 id="standalone-entry-title">Commission calculator</h2><p class="muted">Enter your own numbers to estimate December seller pay.</p></div><button class="btn primary" id="openStandalone" type="button">Open calculator</button></section><div class="panel"><h2>Rep coaching cards</h2><div class="repgrid" id="reps"></div><p class="foot">Rep results and official location totals are separate. Do not sum cross-store rep activity into the store report.</p></div><div class="panel"><div class="toolbar"><h2 style="margin:0">Store metrics</h2><span class="push muted" id="storeLabel"></span></div><div id="storeTable"></div></div></section><section hidden id="holidayPage"><div class="holiday-board" id="holidayBoard"></div></section><section hidden="" id="team"><div class="panel"><div class="toolbar"><h2 style="margin:0">Team scoreboard</h2><select aria-label="Rep" class="push" id="repSelect"><option value="all">All reps</option></select></div><div id="teamTable"></div><div class="notice" id="repComp" style="margin-top:15px">Commission rules pending.</div></div></section><section id="repPage" hidden><div class="panel" id="repPageContent"></div></section><section hidden="" id="history"><div class="panel" id="explorerPanel"><div class="explorer-head"><div><div class="eyebrow">Pulse Intelligence</div><h2>Performance, in perspective.</h2><p class="muted">Choose a person, compare periods, explore trends or model earnings. No typing needed.</p></div><span class="tag" id="exCoverage">Loading archive…</span></div><div aria-label="Analysis tools" class="pi-tabs" id="piTabs"><button data-view="performance">Performance</button><button class="active" data-view="compare">Compare</button><button data-view="trend">Trends</button><button data-view="whatif">What If</button><button data-view="archives">Archives</button><button data-view="search">Raw search</button></div><p class="exstatus" id="exStatus" role="status"></p><div id="piWorkspace"></div></div><div hidden="" id="rawWorkspace"><div class="panel"><div class="eyebrow">Search workspace</div><h2>Find a performance record · tap to open</h2><p class="muted">Search by person, location, metric, month, or source. Search the archive or tap a result to open its full monthly scorecard.</p><input aria-label="Search history" class="search" id="query" placeholder="Try: Gio November AIA, Cinnaminson trade, TJ CSAT"/><div class="toolbar"><div class="field"><label for="period">Month</label><select id="period"><option value="all">All saved months</option></select></div><div class="field"><label for="person">Subject</label><select id="person"><option value="all">Everyone / stores</option></select></div><div class="field"><label for="metric">KPI</label><select id="metric"><option value="all">All metrics</option></select></div><div class="field"><label for="sort">Sort by</label><select id="sort"><option value="recent">Newest first</option><option value="old">Oldest first</option><option value="name">Subject</option><option value="high">Highest value (one KPI)</option><option value="low">Lowest value (one KPI)</option></select></div></div><div class="toolbar"><button class="btn" id="clear">Clear filters</button><button class="btn" id="export">Export results CSV</button><span class="push muted" id="resultCount"></span></div><div id="results"></div></div><div class="split"><div class="panel"><h2>Compare / trend</h2><p class="muted">Choose one KPI to compare matching records. Rates are never summed or averaged automatically.</p><div class="empty" id="trend">Select a KPI.</div></div><div class="panel"><h2>Daily snapshots</h2><p class="muted">Select a month and one subject to see saved month-to-date checkpoints, not daily sales.</p><div class="empty" id="snapshots">Select a month and subject.</div></div></div></div></section><footer class="foot">Store Pulse · mySUCCESS actuals · Estimates are not official payroll.</footer></main><div class="rep-dock" id="repDock" role="navigation" aria-label="Quick store and rep navigation"><button data-quick="store" class="active">Cinnaminson</button><button data-quick="gio">Gio</button><button data-quick="gage">Gage</button><button data-quick="tj">TJ</button></div><dialog class="exdialog" id="exDetail"><div class="toolbar no-print"><span class="eyebrow">Historical scorecard</span><button class="btn push ex-small" id="exPrint">Print</button><button class="btn ex-small" id="exClose">Close ×</button></div><div id="exDetailBody"></div></dialog><script>
+'use strict';const URL='https://uwomiirfvllcafijmkmk.supabase.co',KEY='sb_publishable_UMb8Nb5DG0w1dv9h5W5-2Q_0PinuBV4';const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const defs=[['ppv','PPV / Voice','count','voice activation new lines'],['ppv_close','PPV Close','pct','voice conversion'],['protectadvantage_rate','Insurance','pct','protection protect advantage pa'],['nextup_rate','Next Up','pct','nextup anytime'],['premium_loading_rate','Premium','pct','premium unlimited loading'],['aia_posted','AIA Posted','count','internet air posted'],['aia_gross','AIA Gross Adds','count','internet air gross adds'],['aia_submits','AIA Submitted','count','submissions'],['aia_close','AIA Close','pct','internet conversion'],['accessory_revenue','Accessory Revenue','money','accessories acc rev'],['acc_per_opp','Accessory Rev/OPP','money','accessories per opportunity'],['upgrades','Upgrades','count','upgrade'],['connected_devices','Connected Devices','count','data tablet watch'],['htp','HTP','count','home tech protection'],['htp_close','HTP Close','pct','home tech attachment'],['csat','CSAT','pct','customer satisfaction'],['opps','Opportunities','count','opp count'],['traffic','Traffic','count','visits'],['aia_green_checks','AIA Green Checks','count','eligible internet'],['trade_rate','Trade-In','pct','trade attachment']];const D=Object.fromEntries(defs.map(a=>[a[0],a]));const S={month:'2026-12',months:[],people:[],store:{},reps:[],goals:[],comp:{},config:{},history:[],snapshots:[],coaching:[],snapshotsCurrent:[],local:'cin',page:'home',filtered:[],historyLoaded:false};const BM=[{rep_id:'vikash',display_name:'Kash'},{rep_id:'sophia',display_name:'Sophia'},{rep_id:'kayla',display_name:'Kayla'}];const money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});const fmt=(k,v)=>v==null||v===''||!Number.isFinite(Number(v))?'—':D[k]?.[2]==='pct'?Number(v).toLocaleString('en-US',{maximumFractionDigits:2})+'%':D[k]?.[2]==='money'?money(v):Number(v).toLocaleString('en-US',{maximumFractionDigits:2});const ratio=(a,b)=>a!=null&&Number(b)>0?100*Number(a)/Number(b):null;const normalize=r=>({...r,protectadvantage_rate:r.protectadvantage_rate??r.insurance_rate,connected_devices:r.connected_devices??r.data,aia_close:r.aia_close??ratio(r.aia_submits,r.aia_green_checks),htp_close:r.htp_close??ratio(r.htp,r.htp_eligible_opps)});const monthName=m=>new Date(m+'-15T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});async function api(path){const res=await fetch(URL+'/rest/v1/'+path,{headers:{apikey:KEY,Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('Database returned '+res.status);return res.json()}async function edge(payload){const res=await fetch(URL+'/functions/v1/store-pulse-intelligence',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({...payload})});const d=await res.json().catch(()=>({}));if(!res.ok)throw Error(d.error||'Historical service returned '+res.status);return d}function table(headers,rows){return rows.length?'<div class="tablebox"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="empty">No matching records.</div>'}function getGoal(k,id){return S.goals.find(g=>g.metric_key===k&&((id==='store'&&g.scope==='store')||(id!=='store'&&g.rep_id===id)))?.target??null}function displayPeople(){return S.local==='cin'?S.people.filter(p=>p.active):BM}function currentRow(id){return S.local==='cin'?normalize(id==='store'?S.store:S.reps.find(r=>r.rep_id===id)||{}):normalize(S.bmCurrent?.[id]||{})}function isReady(){return S.local==='cin'?!!S.months.find(x=>x.month===S.month)?.snapshot_date:!!S.bmCurrent}function showPage(page){if(page!=='holidayPage'&&typeof funStopGame==='function')funStopGame();S.page=page;['home','team','history','repPage','holidayPage'].forEach(p=>$(p).hidden=p!==page);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='history')loadHistory();if(page==='team')renderTeam();if(page==='repPage')renderRepPage();const isHoliday=page==='holidayPage';$('fun').textContent=isHoliday?'Classic':'Fun';$('fun').setAttribute('aria-pressed',String(isHoliday));if(isHoliday)renderHoliday(true);else stopHolidayParade();syncRepDock()}
+/* Phase 1 coaching layer: huddle home + rep coaching cards.
+   Coaching copy lives in huddle_coaching (scope store/rep, kind focus/shoutout).
+   Body lines may start with Win:, Today:, Say: */
+function coachingFor(scope,repId,kind){return (S.coaching||[]).filter(c=>c.scope===scope&&(repId==null||c.rep_id===repId)&&(!kind||c.kind===kind))}
+function coachLines(body){const out={};for(const line of String(body||'').split('\n')){const m=line.match(/^(Win|Today|Say):\s*(.*)$/);if(m)out[m[1].toLowerCase()]=m[2];else if(line.trim())out.text=(out.text?out.text+' ':'')+line.trim()}return out}
+function coachCard(p){
+ const m=currentRow(p.rep_id),c=liveSeller(p.rep_id),focus=coachingFor('rep',p.rep_id,'focus')[0],lines=coachLines(focus?.body);
+ const mult=c.error?null:c.multiplier;
+ const multClass=mult==null?'':mult>=1.25?' max':mult<0.75?' low':'';
+ return '<button class="rep coach-card" data-rep="'+esc(p.rep_id)+'"><span class="coach-name"><strong>'+esc(p.display_name)+'</strong><span class="coach-comp">'+(c.error?'—':money(c.total))+'</span></span>'+
+ '<span class="mini"><span>PPV<b>'+fmt('ppv',m.ppv)+'</b></span><span>AIA<b>'+fmt('aia_posted',m.aia_posted)+'</b></span><span>AIA Close<b>'+fmt('aia_close',m.aia_close)+'</b></span><span>UPG<b>'+fmt('upgrades',m.upgrades)+'</b></span></span>'+
+ (focus?'<span class="coach-focus">Focus: '+esc(focus.title)+'</span>':'')+
+ (lines.win?'<span class="coach-win">Win: '+esc(lines.win)+'</span>':'')+
+ (mult!=null?'<span class="coach-mult'+multClass+'">AIA multiplier '+(mult*100).toFixed(0)+'%'+(mult>=1.25?' · max':'')+'</span>':'')+
+ '</button>';
 }
-function render(){renderDecemberFocus();const mr=S.months.find(x=>x.month===S.month);$('location').textContent=(S.local==='cin'?'Cinnaminson':'Browns Mills')+' · Store Pulse';$('title').textContent=mr?.display_name||monthName(S.month);$('subtitle').textContent=isReady()?'Month to date · '+(S.local==='cin'?mr.snapshot_date:S.bmCurrentDate):'Fresh month · awaiting first report';$('status').textContent='Live database';$('pending').textContent=S.month==='2026-12'?'December seller compensation: AIA close multiplies all base earnings (max 125%). '+(S.goals.length?'Goals on file.':'Goals pending.')+' Estimates only; gift cards excluded.':'Historical month';const r=currentRow('store');$('cards').innerHTML=['ppv','aia_posted','accessory_revenue','opps','protectadvantage_rate','aia_close','premium_loading_rate','htp_close'].map(k=>'<div class="kpi"><span>'+esc(D[k][1])+'</span><strong>'+fmt(k,r[k])+'</strong><small>'+(!isReady()?'Awaiting first report':getGoal(k,'store')!=null&&S.local==='cin'?'Goal '+fmt(k,getGoal(k,'store')):'Month to date')+'</small></div>').join('');$('reps').innerHTML=displayPeople().map(p=>{const m=currentRow(p.rep_id);return '<button class="rep" data-rep="'+esc(p.rep_id)+'"><strong>'+esc(p.display_name)+'</strong><div class="mini"><span>PPV<b>'+fmt('ppv',m.ppv)+'</b></span><span>AIA<b>'+fmt('aia_posted',m.aia_posted)+'</b></span><span>UPG<b>'+fmt('upgrades',m.upgrades)+'</b></span></div></button>'}).join('');$('storeLabel').textContent=S.local==='cin'?'Official location actuals':'Location-specific actuals';$('storeTable').innerHTML=table(['KPI','Actual','Goal','Attainment'],defs.map(([k,label])=>{const g=S.local==='cin'?getGoal(k,'store'):null;return[label,fmt(k,r[k]),fmt(k,g),ratio(r[k],g)==null?'—':fmt('csat',ratio(r[k],g))]}));$('repSelect').innerHTML='<option value="all">All reps</option>'+displayPeople().map(p=>'<option value="'+esc(p.rep_id)+'">'+esc(p.display_name)+'</option>').join('');renderTeam();if(S.page==='repPage')renderRepPage();if(S.page==='holidayPage')renderHoliday(true);syncRepDock()}
+function huddleGap(key,label){
+ const row=currentRow('store'),actual=Number(row[key]),goal=getGoal(key,'store'),clock=rcPaceInfo();
+ if(!isReady()||!Number.isFinite(actual)||goal==null)return '';
+ const pace=clock.factor?Math.round(actual*clock.factor):null;
+ const left=Math.max(0,Number(goal)-actual);
+ const pct=Math.min(100,100*actual/Number(goal));
+ const paceText=pace==null?'':pace>=goal?'<small class="pace-good">Pace '+fmt(key,pace)+' · on pace</small>':'<small class="pace-bad">Pace '+fmt(key,pace)+' · '+fmt(key,Number(goal)-pace)+' short</small>';
+ return '<div class="huddle-gap"><span>'+esc(label)+' to goal</span><b>'+fmt(key,left)+'</b><small>'+fmt(key,actual)+' of '+fmt(key,goal)+'</small>'+paceText+'<div class="huddle-bar"><i style="width:'+pct.toFixed(1)+'%"></i></div></div>';
+}
+function huddleChanges(){
+ const snaps=S.snapshotsCurrent||[];
+ const dates=[...new Set(snaps.map(s=>s.snapshot_date))].sort().reverse();
+ if(dates.length<2)return '';
+ const [now,before]=dates;
+ const get=(date,scope,repId)=>normalize(snaps.find(s=>s.snapshot_date===date&&s.scope===scope&&(repId==null||s.rep_id===repId))?.metrics||{});
+ const items=[];
+ const storeNow=get(now,'store'),storeBefore=get(before,'store');
+ for(const [key,label] of [['ppv','PPV'],['aia_posted','AIA'],['upgrades','upgrades'],['connected_devices','data'],['accessory_revenue','accessories']]){
+  const d=Number(storeNow[key])-Number(storeBefore[key]);
+  if(Number.isFinite(d)&&d!==0)items.push('Store '+label+' '+(d>0?'+':'')+(key==='accessory_revenue'?money(d):d));
+ }
+ for(const p of displayPeople()){
+  const a=get(now,'rep',p.rep_id),b=get(before,'rep',p.rep_id),bits=[];
+  for(const [key,label] of [['ppv','PPV'],['aia_posted','AIA'],['htp','HTP']]){
+   const d=Number(a[key])-Number(b[key]);
+   if(Number.isFinite(d)&&d>0)bits.push('+'+d+' '+label);
+  }
+  if(bits.length)items.push(p.display_name+' '+bits.join(', '));
+ }
+ if(!items.length)return '';
+ return '<h3>What changed · '+esc(before)+' → '+esc(now)+'</h3><ul class="huddle-change">'+items.slice(0,6).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
+}
+function renderHuddle(){
+ const el=$('huddleHome');if(!el)return;
+ if(S.local!=='cin'||!isReady()){el.innerHTML='<div class="huddle-head"><div><div class="eyebrow">Today\'s huddle</div><h2>Coaching board</h2><p class="muted">Awaiting the first report for this month.</p></div></div>';return}
+ const clock=rcPaceInfo(),daysLeft=Math.max(0,clock.days-clock.elapsed);
+ const priorities=coachingFor('store',null,'focus');
+ const shoutout=coachingFor('store',null,'shoutout')[0];
+ el.innerHTML='<div class="huddle-head"><div><div class="eyebrow">Today\'s huddle · through '+esc(clock.date||'')+'</div><h2>What we\'re chasing</h2></div><span class="huddle-days">'+daysLeft+' days left</span></div>'+
+ '<div class="huddle-gaps">'+huddleGap('ppv','PPV')+huddleGap('aia_posted','AIA')+huddleGap('accessory_revenue','Accessories')+huddleGap('connected_devices','Data')+'</div>'+
+ '<div class="huddle-cols"><div>'+huddleChanges()+(shoutout?'<div class="huddle-shoutout"><b>Shoutout: '+esc(shoutout.title)+'</b><p>'+esc(shoutout.body)+'</p></div>':'')+'</div>'+
+ '<div><h3>Store priorities</h3>'+(priorities.length?priorities.map(c=>{const l=coachLines(c.body);return '<div class="huddle-priority"><b>'+esc(c.title)+'</b>'+(l.today?'<p>'+esc(l.today)+'</p>':'')+(l.text?'<p>'+esc(l.text)+'</p>':'')+(l.say?'<p class="huddle-say">Say: '+esc(l.say)+'</p>':'')+'</div>'}).join(''):'<p class="muted">No priorities set yet. Send Tj the latest numbers and we will set them.</p>')+'</div></div>';
+}
+function repCoachHtml(id){
+ const focus=coachingFor('rep',id,'focus')[0];if(!focus)return '';
+ const l=coachLines(focus.body);
+ return '<div class="rc-coach"><div class="eyebrow">Your focus</div><h3>'+esc(focus.title)+'</h3>'+
+ (l.win?'<p><b>Win:</b> '+esc(l.win)+'</p>':'')+(l.today?'<p><b>Today:</b> '+esc(l.today)+'</p>':'')+(l.text?'<p>'+esc(l.text)+'</p>':'')+(l.say?'<p class="huddle-say">Say: '+esc(l.say)+'</p>':'')+'</div>';
+}
+
+function render(){renderHuddle();const mr=S.months.find(x=>x.month===S.month);$('location').textContent=(S.local==='cin'?'Cinnaminson':'Browns Mills')+' · Store Pulse';$('title').textContent=mr?.display_name||monthName(S.month);$('subtitle').textContent=isReady()?'Month to date · '+(S.local==='cin'?mr.snapshot_date:S.bmCurrentDate):'Fresh month · awaiting first report';$('status').textContent='Live database';$('pending').textContent=S.month==='2026-12'?'December seller compensation: AIA close multiplies all base earnings (max 125%). '+(S.goals.length?'Goals on file.':'Goals pending.')+' Estimates only; gift cards excluded.':'Historical month';const r=currentRow('store');$('cards').innerHTML=['ppv','aia_posted','accessory_revenue','opps','protectadvantage_rate','aia_close','premium_loading_rate','htp_close'].map(k=>'<div class="kpi"><span>'+esc(D[k][1])+'</span><strong>'+fmt(k,r[k])+'</strong><small>'+(!isReady()?'Awaiting first report':getGoal(k,'store')!=null&&S.local==='cin'?'Goal '+fmt(k,getGoal(k,'store')):'Month to date')+'</small></div>').join('');$('reps').innerHTML=displayPeople().map(p=>coachCard(p)).join('');$('storeLabel').textContent=S.local==='cin'?'Official location actuals':'Location-specific actuals';$('storeTable').innerHTML=table(['KPI','Actual','Goal','Attainment'],defs.map(([k,label])=>{const g=S.local==='cin'?getGoal(k,'store'):null;return[label,fmt(k,r[k]),fmt(k,g),ratio(r[k],g)==null?'—':fmt('csat',ratio(r[k],g))]}));$('repSelect').innerHTML='<option value="all">All reps</option>'+displayPeople().map(p=>'<option value="'+esc(p.rep_id)+'">'+esc(p.display_name)+'</option>').join('');renderTeam();if(S.page==='repPage')renderRepPage();if(S.page==='holidayPage')renderHoliday(true);syncRepDock()}
 function renderTeam(){const id=$('repSelect').value,ps=displayPeople().filter(p=>id==='all'||p.rep_id===id);$('teamTable').innerHTML=table(['Metric',...ps.map(p=>p.display_name)],defs.filter(d=>d[0]!=='traffic'&&d[0]!=='ppv_close').map(([k,l])=>[l,...ps.map(p=>fmt(k,currentRow(p.rep_id)[k]))]));$('repComp').innerHTML=S.month==='2026-12'?'<h3>December seller compensation · '+(S.local==='bm'?'location-only model':'ranker and estimates')+'</h3>'+table(['Seller','PPV / unit','Base production','AIA multiplier','HTP bonus','Seller comp','Source'],ps.map(p=>{const c=liveSeller(p.rep_id);return [p.display_name,c.error?'—':money(c.ppvEach),c.error?'—':money(c.pre),c.error?'—':(c.multiplier*100).toFixed(1)+'%',c.error?'—':money(c.htpBonus),c.error?c.error:money(c.total),c.reported?'Andy’s ranker':c.error?'—':'Pulse estimate']}))+'<p class="muted">No CSAT or Next Up payout. Gift cards excluded. Manager compensation is separate and unchanged. Tap a rep to open their prefilled Current / Pace / What If calculator.</p><button class="btn" id="liveWhatIf">Open December calculator</button>':'Historical compensation available in History.';const calc=$('liveWhatIf');if(calc)calc.onclick=async()=>{if(id!=='all'){openRepPage(id);return}PI.view='whatif';PI.rule='december';PI.month=S.month;PI.id=id==='all'?(ps[0]?.rep_id||'gio'):id;PI.overrides=null;showPage('history');if(!S.historyLoaded)await loadHistory();PI.view='whatif';PI.month=S.month;PI.rule='december';PI.overrides=null;renderPI()}}
-async function load(){try{$('error').hidden=true;const [months,people,cfg]=await Promise.all([api('huddle_months?select=*&order=month.desc'),api('huddle_reps?select=*&order=sort_order.asc'),api('huddle_app_config?config_key=in.(active_month,november_2026_final_review,cinnaminson_december_2026_focus,cinnaminson_seller_ranker)&select=config_key,config_value')]);S.months=months;S.people=people;S.config=Object.fromEntries(cfg.map(x=>[x.config_key,x.config_value]));S.month=S.config.active_month?.month||months.find(x=>x.active)?.month||'2026-12';const f='?month=eq.'+encodeURIComponent(S.month)+'&select=*';const [store,reps,goals,comp]=await Promise.all([api('huddle_store_metrics'+f),api('huddle_rep_metrics'+f),api('huddle_goals'+f),api('huddle_comp_config'+f)]);S.store=store[0]||{};S.reps=reps;S.goals=goals;S.comp=comp[0]||{};if(S.local==='bm')await loadBrowns();S.historyLoaded=false;render();if(S.page==='history')await loadHistory()}catch(e){$('error').hidden=false;$('error').textContent='Could not load live data. '+e.message+' · Tap Refresh to try again.';$('status').textContent='Connection error'}}
+async function load(){try{$('error').hidden=true;const [months,people,cfg]=await Promise.all([api('huddle_months?select=*&order=month.desc'),api('huddle_reps?select=*&order=sort_order.asc'),api('huddle_app_config?config_key=in.(active_month,november_2026_final_review,cinnaminson_december_2026_focus,cinnaminson_seller_ranker)&select=config_key,config_value')]);S.months=months;S.people=people;S.config=Object.fromEntries(cfg.map(x=>[x.config_key,x.config_value]));S.month=S.config.active_month?.month||months.find(x=>x.active)?.month||'2026-12';const f='?month=eq.'+encodeURIComponent(S.month)+'&select=*';const [store,reps,goals,comp,coaching,snaps]=await Promise.all([api('huddle_store_metrics'+f),api('huddle_rep_metrics'+f),api('huddle_goals'+f),api('huddle_comp_config'+f),api('huddle_coaching'+f+'&active=eq.true&order=sort_order.asc').catch(()=>[]),api('huddle_snapshots'+f+'&order=snapshot_date.desc&limit=16').catch(()=>[])]);S.store=store[0]||{};S.reps=reps;S.goals=goals;S.comp=comp[0]||{};S.coaching=coaching;S.snapshotsCurrent=snaps;if(S.local==='bm')await loadBrowns();S.historyLoaded=false;render();if(S.page==='history')await loadHistory()}catch(e){$('error').hidden=false;$('error').textContent='Could not load live data. '+e.message+' · Tap Refresh to try again.';$('status').textContent='Connection error'}}
 async function loadBrowns(){const rows=await api('huddle_app_config?config_key=like.browns_mills_snapshot_*&select=config_key,config_value&order=config_key.desc');S.bmHistory=rows;const s=rows.map(x=>x.config_value).find(x=>x.date?.startsWith(S.month));S.bmCurrent=s?decodeBM(s):null;S.bmCurrentDate=s?.date;}
 function decodeBM(s){const store=Object.fromEntries((s.store||[]).map(x=>[x[0],x[1]]));const keys=(s.store||[]).map(x=>x[0]);return{store,...Object.fromEntries(Object.entries(s.actuals||{}).map(([id,vals])=>[id,Object.fromEntries(keys.map((k,i)=>[k,vals[i]]))]))}}
 function addRecord(month,id,name,loc,row,source,asof,goalRows=[]){const m=normalize(row);for(const [k,label,unit,alias] of defs){const g=goalRows.find(g=>g.metric_key===k&&(id==='store'?g.scope==='store':g.rep_id===id.replace(/-saved$/,'')))?.target??null;if(m[k]==null&&g==null)continue;S.history.push({month,id,name,loc,k,label,unit,alias,value:m[k]??null,goal:g,source,asof})}}
@@ -224,7 +362,7 @@ function rcFieldHTML(f,v){const [k,l,type,step,max,picks]=f;const actual=v[k];re
 function rcDrawResult(){const vals=rcValues(RC.mode),c=S.month==='2026-12'?(RC.mode==='current'?liveSeller(RC.id):calculateSeller('december',k=>vals[k])):{error:'Current calculator is configured for December 2026 only.'};const ref=RC.mode==='whatif'&&RC.originValues?calculateSeller('december',k=>RC.originValues[k]):null;const difference=ref&&!ref.error&&!c.error?c.total-ref.total:null;const close=vals.aia_close,m=c.reported?c.multiplier:(close==null?null:Math.min(1.25,close/10));$('rcHero').innerHTML='<div><small>'+({current:c.reported?'Ranker MTD commission':'Current estimated commission',pace:'Projected month-end commission',whatif:'What If · estimated commission'}[RC.mode])+'</small><strong>'+ (c.error?'—':money(c.total))+'</strong>'+(difference!=null?'<small class="rc-difference">'+(difference>=0?'+':'')+money(difference)+' vs '+(RC.origin==='pace'?'original pace':'modeled starting point')+'</small>':'')+'</div><div class="rc-mini"><small>AIA multiplier</small><strong>'+(m==null?'—':(m*100).toFixed(1)+'%')+'</strong><small>Max 125% at 12.5% close</small></div>';const max=c.error?null:calculateSeller('december',k=>k==='aia_close'?12.5:vals[k]);$('rcBreakdown').innerHTML=c.error?'<p class="muted">'+esc(c.error)+'</p>':table(['Payout component',c.reported?'Ranker':'Estimated'],[['PPV · '+money(c.ppvEach)+' / unit',money(c.voice)],['AIA posted',money(c.air)],['Accessories · '+new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:3}).format(c.accRate)+' of revenue',money(c.acc)],['Connected devices',money(c.dev)],['Base production',money(c.pre)],['AIA multiplier adjustment',money(c.adjustment)],['HTP bonus',money(c.htpBonus)],...(c.rounding?[['Ranker rounding',money(c.rounding)]]:[]),['Total',money(c.total)]])+(max&&!c.reported&&!max.error?'<p class="rc-source">At 12.5% close: <b>'+money(max.total)+'</b> · '+money(Math.max(0,max.total-c.total))+' additional potential.</p>':'')}
 function renderRepCalculator(){if(!$('rcFields'))return;rcUpdateTabs();const vals=rcValues(RC.mode);$('rcFields').innerHTML=rcFields.map(f=>rcFieldHTML(f,vals)).join('');rcDrawResult()}
 function rcApply(k,v,source){const f=rcFields.find(a=>a[0]===k);if(!f)return;rcBeginEdit();RC.draft[k]=rcClean(v,f[2]);const val=RC.draft[k],field=document.querySelector('[data-rc-field="'+k+'"]');if(source!=='typed')field.querySelector('[data-rc-input]').value=val??'';const slider=field.querySelector('[data-rc-slider]');if(slider&&source!=='slider')slider.value=Math.min(f[4],val??0);field.querySelectorAll('[data-rc-pick]').forEach(b=>b.classList.toggle('active',val===Number(b.dataset.rcPick)));rcDrawResult()}
-function renderRepPage(){const p=displayPeople().find(p=>p.rep_id===RC.id);const name=p?.display_name||({gio:'Gio',gage:'Gage',tj:'TJ'}[RC.id])||RC.id;const row=currentRow(RC.id),ready=isReady();$('repPageContent').innerHTML='<div class="rc-head"><div><div class="eyebrow">'+esc(S.local==='cin'?'Cinnaminson':'Browns Mills')+' · Individual performance</div><h2 style="font-size:28px;margin:3px 0">'+esc(name)+'</h2><p class="muted">'+esc(monthName(S.month))+' · '+(ready?'Saved MTD results':'Awaiting first report')+'</p></div><button class="btn" id="rcTeam">Team scoreboard</button></div><div class="grid rc-rep-kpis">'+['ppv','aia_posted','accessory_revenue','aia_close'].map(k=>'<div class="kpi"><span>'+esc(D[k][1])+'</span><strong>'+fmt(k,ready?row[k]:null)+'</strong><small>Current actual</small></div>').join('')+'</div><div class="rc-head"><div><div class="eyebrow">Seller compensation</div><h2 style="margin:4px 0">Commission calculator</h2></div><span class="tag">December rules</span></div><div class="rc-tabs" id="rcTabs" role="tablist" aria-label="Calculator view"><button role="tab" data-mode="current">Current</button><button role="tab" data-mode="pace">Pace</button><button role="tab" data-mode="whatif">What If</button></div><p class="rc-source" id="rcSource"></p><div class="rc-hero" id="rcHero" aria-live="polite"></div><div class="rc-grid" id="rcFields"></div><div class="rc-actions"><button class="btn primary" id="rcMax">Max AIA · 12.5%</button><button class="btn" id="rcReset">Reset What If</button></div><details class="rc-details" open><summary>Payout breakdown</summary><div id="rcBreakdown"></div></details><p class="foot">Seller estimate only; manager compensation separate. Gift cards excluded. '+esc(ruleNote('december'))+'</p><details class="rc-details"><summary>Full current performance scorecard</summary>'+table(['KPI','Actual','Goal'],defs.map(([k,l])=>[l,fmt(k,ready?row[k]:null),fmt(k,S.local==='cin'?getGoal(k,RC.id):null)]))+'</details>'; $('rcTeam').onclick=()=>{showPage('team');$('repSelect').value='all';renderTeam()};$('rcTabs').onclick=e=>{const b=e.target.closest('[data-mode]');if(b)rcSetMode(b.dataset.mode)};$('rcFields').oninput=e=>{const k=e.target.dataset.rcInput||e.target.dataset.rcSlider;if(k)rcApply(k,e.target.value,e.target.dataset.rcInput?'typed':'slider')};$('rcFields').onchange=e=>{const k=e.target.dataset.rcInput;if(k&&RC.mode==='whatif')e.target.value=RC.draft[k]??''};$('rcFields').onclick=e=>{const b=e.target.closest('[data-rc-step],[data-rc-pick]');if(!b)return;const k=b.closest('[data-rc-field]').dataset.rcField,f=rcFields.find(a=>a[0]===k);const val=b.dataset.rcPick!==undefined?Number(b.dataset.rcPick):Number(((rcValues(RC.mode)[k]??0)+Number(b.dataset.rcStep)*f[3]).toFixed(2));rcApply(k,val,'button')};$('rcMax').onclick=()=>rcApply('aia_close',12.5,'button');$('rcReset').onclick=()=>{RC.draft={...rcValues(RC.origin)};RC.originValues={...RC.draft};renderRepCalculator()};renderRepCalculator()}
+function renderRepPage(){const p=displayPeople().find(p=>p.rep_id===RC.id);const name=p?.display_name||({gio:'Gio',gage:'Gage',tj:'TJ'}[RC.id])||RC.id;const row=currentRow(RC.id),ready=isReady();$('repPageContent').innerHTML='<div class="rc-head"><div><div class="eyebrow">'+esc(S.local==='cin'?'Cinnaminson':'Browns Mills')+' · Individual performance</div><h2 style="font-size:28px;margin:3px 0">'+esc(name)+'</h2><p class="muted">'+esc(monthName(S.month))+' · '+(ready?'Saved MTD results':'Awaiting first report')+'</p></div><button class="btn" id="rcTeam">Team scoreboard</button></div><div class="grid rc-rep-kpis">'+['ppv','aia_posted','accessory_revenue','aia_close'].map(k=>'<div class="kpi"><span>'+esc(D[k][1])+'</span><strong>'+fmt(k,ready?row[k]:null)+'</strong><small>Current actual</small></div>').join('')+'</div><div class="rc-head"><div><div class="eyebrow">Seller compensation</div><h2 style="margin:4px 0">Commission calculator</h2></div><span class="tag">December rules</span></div>'+repCoachHtml(RC.id)+'<div class="rc-presets"><button class="btn" type="button" data-rc-preset="aia">What if: +1 AIA</button><button class="btn" type="button" data-rc-preset="premium">What if: Premium to 50%</button><button class="btn" type="button" data-rc-preset="close">What if: AIA close to 12.5%</button><button class="btn" type="button" data-rc-preset="acc">What if: Rev/OPP to $50</button></div><div class="rc-tabs" id="rcTabs" role="tablist" aria-label="Calculator view"><button role="tab" data-mode="current">Current</button><button role="tab" data-mode="pace">Pace</button><button role="tab" data-mode="whatif">What If</button></div><p class="rc-source" id="rcSource"></p><div class="rc-hero" id="rcHero" aria-live="polite"></div><div class="rc-grid" id="rcFields"></div><div class="rc-actions"><button class="btn primary" id="rcMax">Max AIA · 12.5%</button><button class="btn" id="rcReset">Reset What If</button></div><details class="rc-details" open><summary>Payout breakdown</summary><div id="rcBreakdown"></div></details><p class="foot">Seller estimate only; manager compensation separate. Gift cards excluded. '+esc(ruleNote('december'))+'</p><details class="rc-details"><summary>Full current performance scorecard</summary>'+table(['KPI','Actual','Goal'],defs.map(([k,l])=>[l,fmt(k,ready?row[k]:null),fmt(k,S.local==='cin'?getGoal(k,RC.id):null)]))+'</details>'; $('rcTeam').onclick=()=>{showPage('team');$('repSelect').value='all';renderTeam()};$('rcTabs').onclick=e=>{const b=e.target.closest('[data-mode]');if(b)rcSetMode(b.dataset.mode)};$('rcFields').oninput=e=>{const k=e.target.dataset.rcInput||e.target.dataset.rcSlider;if(k)rcApply(k,e.target.value,e.target.dataset.rcInput?'typed':'slider')};$('rcFields').onchange=e=>{const k=e.target.dataset.rcInput;if(k&&RC.mode==='whatif')e.target.value=RC.draft[k]??''};$('rcFields').onclick=e=>{const b=e.target.closest('[data-rc-step],[data-rc-pick]');if(!b)return;const k=b.closest('[data-rc-field]').dataset.rcField,f=rcFields.find(a=>a[0]===k);const val=b.dataset.rcPick!==undefined?Number(b.dataset.rcPick):Number(((rcValues(RC.mode)[k]??0)+Number(b.dataset.rcStep)*f[3]).toFixed(2));rcApply(k,val,'button')};$('rcMax').onclick=()=>rcApply('aia_close',12.5,'button');$('rcReset').onclick=()=>{RC.draft={...rcValues(RC.origin)};RC.originValues={...RC.draft};renderRepCalculator()};renderRepCalculator();document.querySelectorAll('[data-rc-preset]').forEach(b=>b.onclick=()=>{const vals={...rcValues(RC.mode==='whatif'?RC.origin:RC.mode)};if(RC.mode!=='whatif'){RC.origin=RC.mode;RC.originValues={...vals};RC.draft={...vals};RC.mode='whatif'}const k=b.dataset.rcPreset;if(k==='aia')RC.draft.aia_posted=(Number(RC.draft.aia_posted)||0)+1;if(k==='premium')RC.draft.premium_loading_rate=Math.max(50,Number(RC.draft.premium_loading_rate)||0);if(k==='close')RC.draft.aia_close=12.5;if(k==='acc')RC.draft.acc_per_opp=Math.max(50,Number(RC.draft.acc_per_opp)||0);renderRepCalculator()})}
 
 const holiday = { selected:'store', returnPage:'home', timers:[] };
 const holidayStoreKeys = ['ppv','aia_posted','connected_devices','upgrades','accessory_revenue'];
@@ -339,6 +477,108 @@ function playHolidayParade(type){
  });
 }
 
+
+/* Fun mode extras: boss battle, podium/badges, challenge spinner,
+   daily quests (localStorage), confetti, Catch the Green Checks game. */
+const funChallenges=[
+ 'Account audit blitz: offer a quick audit on your next 3 routine visits.',
+ 'Green check hunt: check the home address on every eligible account this shift.',
+ 'Bundle boss: put case + screen + charger in their hands together, every phone sale.',
+ 'Premium first: quote the premium plan before the cheap one, all shift.',
+ 'HTP math: find one rerate that saves more than $25 and show them the feature it unlocks.',
+ 'Data device dare: pitch a watch or tablet to the next upgrade customer.',
+ 'Trade-in check: ask every upgrade customer what their current phone is worth.',
+ 'Next Up save: explain Next Up Anytime like a phone insurance policy for boredom.',
+ 'Accessory attach: nobody leaves with a naked phone. Nobody.',
+ 'Close the quote: follow up on one open internet quote before you leave today.'
+];
+function funBosses(clock){
+ const row=currentRow('store');
+ const bosses=[['ppv','PPV boss'],['aia_posted','AIA boss'],['accessory_revenue','Accessory boss'],['connected_devices','Data boss']];
+ return '<article class="fun-card"><h2>Boss battle: December goals</h2>'+bosses.map(([key,label])=>{
+  const actual=Number(row[key])||0,goal=Number(getGoal(key,'store'))||0;
+  const pct=goal?Math.min(100,100*actual/goal):0;
+  const pace=clock.factor?Math.round(actual*clock.factor):null;
+  return '<div class="fun-boss"><div class="fun-boss-head"><span>'+esc(label)+'</span><span>'+fmt(key,actual)+' / '+fmt(key,goal)+(pace!=null?' · pace '+fmt(key,pace):'')+'</span></div><div class="fun-health"><i style="width:'+pct.toFixed(1)+'%"></i></div></div>';
+ }).join('')+'<p class="muted">Damage dealt = actuals. Drain every bar before Dec 31.</p></article>';
+}
+function funPodium(){
+ const people=displayPeople().map(p=>({p,c:liveSeller(p.rep_id),row:currentRow(p.rep_id)})).filter(x=>!x.c.error).sort((a,b)=>b.c.total-a.c.total);
+ if(!people.length)return '';
+ const order=people.length===3?[people[1],people[0],people[2]]:people;
+ const cls=people.length===3?['p2','p1','p3']:people.map((_,i)=>'p'+(i+1));
+ const badges=[];
+ const best=(key,label,format)=>{const sorted=[...people].sort((a,b)=>(Number(b.row[key])||0)-(Number(a.row[key])||0));if(sorted[0]&&Number(sorted[0].row[key])>0)badges.push(label+': '+sorted[0].p.display_name+' '+format(sorted[0].row[key]))};
+ best('aia_close','AIA Close crown',v=>fmt('aia_close',v));
+ best('protectadvantage_rate','Protection pro',v=>fmt('protectadvantage_rate',v));
+ best('premium_loading_rate','Premium pusher',v=>fmt('premium_loading_rate',v));
+ best('acc_per_opp','Accessory ace',v=>fmt('acc_per_opp',v));
+ best('csat','CSAT star',v=>fmt('csat',v));
+ return '<article class="fun-card"><h2>Podium · est. commission</h2><div class="fun-podium">'+order.map((x,i)=>'<div class="'+cls[i]+'">'+(cls[i]==='p1'?'<div class="fun-crown" aria-hidden="true">👑</div>':'')+'<b>'+esc(x.p.display_name)+'</b><span>'+money(x.c.total)+'</span><span>AIA close '+fmt('aia_close',x.row.aia_close)+'</span></div>').join('')+'</div>'+
+ (badges.length?'<div class="fun-badges">'+badges.map(b=>'<span class="fun-badge">'+esc(b)+'</span>').join('')+'</div>':'')+'</article>';
+}
+function funQuestsHtml(){
+ const quests=['Offered a quick account audit','Checked a home address for internet','Quoted Premium before the cheap plan','Bundled accessories on a sale','Pitched protection / HTP with the math','Asked about a watch, tablet, or extra line'];
+ const key='sp-quests-'+new Date().toISOString().slice(0,10)+'-'+holiday.selected;
+ let done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+ const xp=Math.round(100*done.length/quests.length);
+ return '<article class="fun-card"><h2>Daily quests · '+esc(holiday.selected==='store'?'Store':(displayPeople().find(p=>p.rep_id===holiday.selected)?.display_name||holiday.selected))+'</h2><div class="fun-xp"><i style="width:'+xp+'%"></i></div><p class="muted">'+done.length+' of '+quests.length+' done · '+xp+' XP'+(xp===100?' · Quest complete. Legend.':'')+'</p>'+
+ quests.map((q,i)=>'<label class="fun-quest'+(done.includes(i)?' done':'')+'"><input type="checkbox" data-fun-quest="'+i+'"'+(done.includes(i)?' checked':'')+'><span>'+esc(q)+'</span></label>').join('')+'</article>';
+}
+function funExtrasHtml(clock){
+ const snow=Array.from({length:36},(_,i)=>'<i style="left:'+((i*37)%100)+'%;font-size:'+(10+(i%4)*5)+'px;animation-duration:'+(7+(i%6))+'s;animation-delay:-'+(i%9)+'s">❄</i>').join('');
+ return '<div class="fun-snow" aria-hidden="true">'+snow+'</div>'+
+ '<div class="fun-grid">'+funBosses(clock)+funPodium()+
+ '<article class="fun-card"><h2>Spin today\'s challenge</h2><p class="fun-challenge" id="funChallenge">Tap spin. No take-backs.</p><div class="holiday-actions"><button type="button" data-fun-spin>Spin challenge</button><button type="button" data-fun-confetti>Confetti cannon</button></div></article>'+
+ funQuestsHtml()+
+ '<article class="fun-card"><h2>Catch the Green Checks</h2><div class="fun-game-head"><span id="funScore">Score 0</span><span id="funTimer">20s</span><span id="funBest"></span></div><div class="fun-arena" id="funArena"><p style="color:#dff3e4;text-align:center;padding:110px 16px;margin:0">Tap green checks ✓ and gold stars ★.<br>Avoid red chargebacks ✕.</p></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-fun-game>Start 20-second round</button></div></article>'+
+ '</div>';
+}
+function funConfetti(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const colors=['#ff5368','#ffd35c','#55e18b','#66c6ff','#f18df0','#2a9d5c'];
+ const wrap=document.createElement('div');wrap.className='fun-confetti';wrap.setAttribute('aria-hidden','true');
+ wrap.innerHTML=Array.from({length:90},(_,i)=>'<i style="left:'+((i*53)%100)+'%;background:'+colors[i%colors.length]+';animation-delay:'+((i%20)/14)+'s;transform:rotate('+((i*47)%360)+'deg)"></i>').join('');
+ document.body.append(wrap);setTimeout(()=>wrap.remove(),3400);
+}
+const funGame={timers:[],score:0,playing:false};
+function funStopGame(){for(const timer of funGame.timers)clearTimeout(timer);funGame.timers=[];funGame.playing=false}
+function funStartGame(){
+ const arena=$('funArena');if(!arena)return;
+ funStopGame();funGame.score=0;funGame.playing=true;
+ arena.innerHTML='';
+ const scoreEl=$('funScore'),timerEl=$('funTimer'),bestEl=$('funBest');
+ let best=0;try{best=Number(localStorage.getItem('sp-green-check-best')||0)}catch{}
+ if(bestEl)bestEl.textContent=best?'Best '+best:'';
+ if(scoreEl)scoreEl.textContent='Score 0';
+ let seconds=20;if(timerEl)timerEl.textContent=seconds+'s';
+ const tick=()=>{seconds--;if(timerEl)timerEl.textContent=Math.max(0,seconds)+'s';if(seconds>0)funGame.timers.push(setTimeout(tick,1000))};
+ funGame.timers.push(setTimeout(tick,1000));
+ const spawn=()=>{
+  if(!funGame.playing)return;
+  const roll=Math.random(),kind=roll<0.62?'green':roll<0.82?'gold':'red';
+  const btn=document.createElement('button');btn.type='button';
+  btn.className='fun-target '+kind;btn.textContent=kind==='green'?'✓':kind==='gold'?'★':'✕';
+  btn.setAttribute('aria-label',kind==='red'?'Chargeback, avoid':'Catch');
+  btn.style.left=(10+Math.random()*80)+'%';btn.style.top=(12+Math.random()*76)+'%';
+  btn.onclick=()=>{
+   funGame.score+=kind==='green'?1:kind==='gold'?3:-2;
+   if(scoreEl)scoreEl.textContent='Score '+funGame.score;
+   btn.remove();
+  };
+  arena.append(btn);
+  funGame.timers.push(setTimeout(()=>btn.remove(),1150));
+  funGame.timers.push(setTimeout(spawn,520));
+ };
+ spawn();
+ funGame.timers.push(setTimeout(()=>{
+  funStopGame();
+  let bestNow=0;try{bestNow=Number(localStorage.getItem('sp-green-check-best')||0);if(funGame.score>bestNow){bestNow=funGame.score;localStorage.setItem('sp-green-check-best',String(bestNow))}}catch{}
+  arena.innerHTML='<p style="color:#dff3e4;text-align:center;padding:100px 16px;margin:0;font-size:20px;font-weight:800">Time! Score '+funGame.score+(funGame.score>=bestNow&&funGame.score>0?'<br>New best. Green-check royalty.':'<br>Best '+bestNow)+'</p>';
+  if(funGame.score>=15)funConfetti();
+ },20000));
+}
+
 function renderHoliday(play=false){
  stopHolidayParade();
  const clock=rcPaceInfo(),board=$('holidayBoard'),people=displayPeople();
@@ -348,9 +588,9 @@ function renderHoliday(play=false){
  const expectations=S.local==='cin'&&focus?.month===S.month?focus.expectations:null;
  const minimums=expectations?'<p><b>Andy’s December minimums</b> · '+esc(expectations.ppv+' PPV · '+expectations.aia+' AIA · '+expectations.upgrades+' upgrades · '+expectations.data+' data')+'</p>':'';
  const buttons=S.local==='bm'?'<div class="holiday-actions">'+[{rep_id:'store',display_name:'Browns Mills'},...people].map(p=>'<button type="button" data-holiday-select="'+esc(p.rep_id)+'" aria-pressed="'+(holiday.selected===p.rep_id)+'">'+esc(p.display_name)+'</button>').join('')+'</div>':'';
- board.innerHTML='<div class="holiday-lights">'+holidayLights()+'</div><div class="holiday-head"><div><h1>Holiday whiteboard</h1><p>'+esc(clock.date?'Through '+clock.date:'Awaiting first report')+'</p></div><div class="holiday-actions"><button type="button" data-holiday-play>Send in Jack</button></div></div>'+
+ board.innerHTML='<div class="holiday-lights">'+holidayLights()+'</div><div class="holiday-head"><div><h1>Fun mode · Holiday whiteboard</h1><p>'+esc(clock.date?'Through '+clock.date:'Awaiting first report')+'</p></div><div class="holiday-actions"><button type="button" data-holiday-play>Send in Jack</button><button type="button" data-fun-confetti>Confetti</button></div></div>'+
   '<aside class="holiday-coaching"><strong>Routine visit? Offer a quick account audit.</strong><span>'+esc(holidayFallbackCoaching)+'</span>'+minimums+'</aside>'+buttons+
-  holidayStoreCard(clock)+'<div class="holiday-reps">'+people.map(p=>holidayRepCard(p,clock)).join('')+'</div>';
+  funExtrasHtml(clock)+holidayStoreCard(clock)+'<div class="holiday-reps">'+people.map(p=>holidayRepCard(p,clock)).join('')+'</div>';
  const replay=board.querySelector('[data-holiday-play]');
  replay.disabled=!Array.from(board.querySelectorAll('[data-holiday-stamp="gap"]')).some(stamp=>stamp.offsetParent);
  if(play)playHolidayParade('all');
@@ -367,6 +607,25 @@ $('holidayBoard').addEventListener('click',event=>{
  const select=event.target.closest('[data-holiday-select]');
  if(select)selectHolidaySubject(select.dataset.holidaySelect);
  if(event.target.closest('[data-holiday-play]'))playHolidayParade('gap');
+ if(event.target.closest('[data-fun-confetti]'))funConfetti();
+ if(event.target.closest('[data-fun-spin]')){
+  const el=$('funChallenge');let spins=0;
+  const spin=()=>{el.textContent=funChallenges[Math.floor(Math.random()*funChallenges.length)];spins++;if(spins<12)setTimeout(spin,70+spins*22);else funConfetti()};
+  spin();
+ }
+ if(event.target.closest('[data-fun-game]'))funStartGame();
+ const quest=event.target.closest('[data-fun-quest]');
+ if(quest){
+  const key='sp-quests-'+new Date().toISOString().slice(0,10)+'-'+holiday.selected;
+  let done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+  const i=Number(quest.dataset.funQuest);
+  done=quest.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);
+  try{localStorage.setItem(key,JSON.stringify(done))}catch{}
+  quest.closest('.fun-quest')?.classList.toggle('done',quest.checked);
+  if(done.length===6)funConfetti();
+  const card=quest.closest('.fun-card');
+  if(card){const bar=card.querySelector('.fun-xp i');if(bar)bar.style.width=Math.round(100*done.length/6)+'%'}
+ }
 });
 matchMedia('(min-width:760px)').addEventListener('change',()=>{if(S.page==='holidayPage')renderHoliday()});
 
