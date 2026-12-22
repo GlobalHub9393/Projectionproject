@@ -605,7 +605,7 @@ function funBosses(clock){
  const row=currentRow('store');
  const bosses=[['ppv','PPV boss'],['aia_posted','AIA boss'],['accessory_revenue','Accessory boss'],['connected_devices','Data boss']];
  return '<article class="fun-card"><h2>Boss battle: December goals</h2>'+bosses.map(([key,label])=>{
-  const actual=Number(row[key])||0,goal=Number(getGoal(key==='connected_devices'?'data':key,'store'))||0;
+  const actual=Number(row[key])||0,bmGoals={ppv:39,aia_posted:12,accessory_revenue:6959,connected_devices:23},goal=S.local==='bm'?bmGoals[key]:(Number(getGoal(key==='connected_devices'?'data':key,'store'))||0);
   const pct=goal?Math.min(100,100*actual/goal):0;
   const pace=clock.factor?Math.round(actual*clock.factor):null;
   return '<div class="fun-boss"><div class="fun-boss-head"><span>'+esc(label)+'</span><span>'+fmt(key,actual)+' / '+fmt(key,goal)+(pace!=null?' · pace '+fmt(key,pace):'')+'</span></div><div class="fun-health"><i style="width:'+pct.toFixed(1)+'%"></i></div></div>';
