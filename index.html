@@ -992,7 +992,8 @@ function autoStorePriorities(row){
 }
 async function openStore(storeId){
  localStorage.setItem('storepulse-store',storeId);syncRepDock();
- if(storeId==='cinnaminson'){showPage('home');window.scrollTo({top:0,behavior:'instant'});return}
+ if(storeId==='cinnaminson'){if(S.local!=='cin'){S.local='cin';await load()}showPage('home');window.scrollTo({top:0,behavior:'instant'});return}
+ if(storeId==='browns-mills'&&S.local!=='bm'){S.local='bm';await load()}
  if(storeId!=='browns-mills')return openBasicStore(storeId);
  const {stores,reps}=await loadCompany();
  const row=stores.find(s=>s.store_id===storeId);if(!row)return;
