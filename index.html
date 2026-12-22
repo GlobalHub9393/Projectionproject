@@ -978,6 +978,7 @@ function autoStorePriorities(row){
  return items.sort((a,b)=>a.score-b.score).slice(0,3);
 }
 async function openStore(storeId){
+ if(storeId!=='cinnaminson'&&storeId!=='browns-mills')return openBasicStore(storeId);
  const {stores,reps}=await loadCompany();
  const row=stores.find(s=>s.store_id===storeId);if(!row)return;
  const assigned=reps.filter(r=>r.home_store_id===storeId);
@@ -1005,6 +1006,38 @@ async function openStore(storeId){
  }).join('')+'</tbody></table></div></div>';
  showPage('storeViewPage');window.scrollTo({top:0,behavior:'instant'});
 }
+
+/* Basic store view: every store except Cinnaminson and Browns Mills */
+const basicState={storeId:null,sort:'comp'};
+function basicRepCards(reps,sort){
+ const val=r=>{const c=repComp(r.metrics);return sort==='comp'?(c.error?-1:c.total):Number(r.metrics[sort]??-1)};
+ return [...reps].sort((a,b)=>val(b)-val(a)).map((r,i)=>{
+  const c=repComp(r.metrics);
+  return '<button class="rep coach-card" data-open-rep="'+esc(r.rep_id)+'"><span class="coach-name"><strong>#'+(i+1)+' '+esc(r.display_name)+'</strong><span class="coach-comp">'+(c.error?'—':money(c.total))+'</span></span><span class="mini"><span>PPV<b>'+fmt('ppv',r.metrics.ppv)+'</b></span><span>AIA<b>'+fmt('aia_posted',r.metrics.aia_posted)+'</b></span><span>AIA Close<b>'+fmt('aia_close',r.metrics.aia_close)+'</b></span></span></button>';
+ }).join('');
+}
+async function openBasicStore(storeId,sort){
+ basicState.storeId=storeId;if(sort)basicState.sort=sort;
+ const {stores,reps}=await loadCompany();
+ const row=stores.find(s=>s.store_id===storeId);if(!row)return;
+ const assigned=reps.filter(r=>r.home_store_id===storeId);
+ const score=storeScore(row);
+ $('storeViewPage').innerHTML='<button class="btn back-btn" type="button" data-back-select>← All stores</button>'+
+ '<section class="panel huddle-panel"><div class="huddle-head"><div><div class="eyebrow">Through '+esc(row.snapshot_date)+'</div><h2>'+esc(row.name)+'</h2></div><span class="huddle-days">'+(score==null?'—':Math.round(score*100)+'% pace')+'</span></div>'+
+ '<div class="huddle-gaps">'+[['ppv','PPV'],['aia_posted','AIA'],['accessory_revenue','Accessories'],['data','Data']].map(([k,label])=>{
+  const fmtKey=k==='data'?'connected_devices':k;
+  return '<div class="huddle-gap"><span>'+label+'</span><b>'+fmt(fmtKey,row.metrics?.[k])+'</b><small>'+(row.targets?.[k]!=null?'of '+fmt(fmtKey,row.targets[k])+' · pace '+fmt(fmtKey,row.projected?.[k]):'pace '+fmt(fmtKey,row.projected?.[k]))+'</small></div>';
+ }).join('')+'</div></section>'+
+ '<div class="panel"><h2>Reps</h2><div class="store-sorts">'+[['comp','Comp $'],['ppv','PPV'],['aia_posted','AIA'],['aia_close','AIA close']].map(([k,label])=>'<button class="btn'+(basicState.sort===k?' primary':'')+'" type="button" data-basic-sort="'+k+'">'+label+'</button>').join('')+'</div>'+
+ (assigned.length?'<div class="repgrid">'+basicRepCards(assigned,basicState.sort)+'</div>':'<p class="muted">No home reps assigned yet.</p>')+
+ '<p class="foot">Tap a rep for their page. Estimates are not official payroll.</p></div>';
+ showPage('storeViewPage');window.scrollTo({top:0,behavior:'instant'});
+}
+document.addEventListener('click',event=>{
+ const sort=event.target.closest('[data-basic-sort]');
+ if(sort&&basicState.storeId)openBasicStore(basicState.storeId,sort.dataset.basicSort);
+});
+
 function autoRepFocus(r){
  const m=r.metrics,c=repComp(m);
  if(!c.error&&c.multiplier<0.75)return {title:'AIA close: fix the multiplier',body:'AIA close is '+fmt('aia_close',m.aia_close)+', so the multiplier is '+Math.round(c.multiplier*100)+'% and cutting comp. Check the address, quote it clear, ask for the yes.'};
