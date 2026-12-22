@@ -139,6 +139,53 @@ body.dark .coach-mult.low{background:#4a2620;color:#ff9e8c}
 .fun-xp i{display:block;height:100%;background:#2a9d5c;transition:width .4s ease}
 @media(prefers-reduced-motion:reduce){.fun-snow,.fun-confetti{display:none}.fun-target{animation:none}}
 
+
+/* Fun mode v2: animations, hype, mascot, ticker, game juice */
+@keyframes fun-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes fun-wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) scale(1.12)}}
+@keyframes fun-popin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fun-shine{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(240%) skewX(-18deg)}}
+@keyframes fun-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes fun-rainbow{to{background-position:200% 50%}}
+@keyframes fun-dance{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
+@keyframes fun-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes fun-floatup{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-190%) scale(1.35)}}
+@keyframes fun-sparkle{from{opacity:1;transform:translate(-50%,-50%) scale(.5) rotate(0)}to{opacity:0;transform:translate(-50%,-160%) scale(1.5) rotate(160deg)}}
+@keyframes fun-glow{0%,100%{box-shadow:0 0 0 0 #f2c94c00}50%{box-shadow:0 0 22px 4px #f2c94c99}}
+.fun-card{animation:fun-popin .45s ease-out both}
+.fun-grid .fun-card:nth-child(2){animation-delay:.07s}.fun-grid .fun-card:nth-child(3){animation-delay:.14s}.fun-grid .fun-card:nth-child(4){animation-delay:.21s}.fun-grid .fun-card:nth-child(5){animation-delay:.28s}
+.fun-crown{display:inline-block;animation:fun-bob 1.6s ease-in-out infinite}
+.fun-podium .p1{animation:fun-glow 2.2s ease-in-out infinite}
+.fun-badge{animation:fun-popin .4s ease-out both}
+.fun-health,.fun-xp{position:relative}
+.fun-health i,.fun-xp i{position:relative;overflow:hidden}
+.fun-health i::after,.fun-xp i::after{content:"";position:absolute;inset:0;width:45%;background:linear-gradient(90deg,transparent,#ffffff88,transparent);animation:fun-shine 2.4s ease-in-out infinite}
+.fun-ticker{overflow:hidden;background:#173b38;color:#ffe9a8;border-radius:9px;padding:8px 0;margin:0 0 14px;font-weight:800;white-space:nowrap}
+.fun-ticker-track{display:inline-block;padding-left:12px;animation:fun-ticker 26s linear infinite}
+.fun-ticker:hover .fun-ticker-track{animation-play-state:paused}
+.fun-mascot-row{display:flex;gap:14px;align-items:center;margin:0 0 14px}
+.fun-mascot{flex:none;width:74px;height:104px;border:4px solid #173b38;border-radius:16px;background:linear-gradient(#dff6ff,#a8e6cf);position:relative;cursor:pointer;animation:fun-bob 1.8s ease-in-out infinite;padding:0}
+.fun-mascot::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:26px;height:6px;border-radius:3px;background:#173b38}
+.fun-mascot .eyes{position:absolute;top:34px;left:16px;width:9px;height:12px;border-radius:50%;background:#173b38;box-shadow:31px 0 #173b38}
+.fun-mascot .mouth{position:absolute;top:56px;left:50%;transform:translateX(-50%);width:30px;height:16px;border-bottom:5px solid #173b38;border-radius:50%}
+.fun-mascot .cheeks{position:absolute;top:52px;left:8px;width:13px;height:9px;border-radius:50%;background:#ffb3ba;box-shadow:42px 0 #ffb3ba}
+.fun-bubble{position:relative;background:#fff;border:2px solid #416358;border-radius:14px;padding:12px 15px;font-weight:750;font-size:16px;flex:1;min-width:0}
+.fun-bubble::before{content:"";position:absolute;left:-11px;top:34px;width:16px;height:16px;background:#fff;border-left:2px solid #416358;border-bottom:2px solid #416358;transform:rotate(45deg)}
+.fun-bubble small{display:block;color:#526b64;font-weight:650;margin-top:3px}
+.fun-challenge.spinning{filter:blur(1.5px);transform:scale(.98);opacity:.75}
+.fun-challenge.landed{animation:fun-popin .35s ease-out}
+.fun-arena.shake{animation:fun-shake .35s ease-in-out}
+.fun-float{position:absolute;font-weight:950;font-size:24px;pointer-events:none;animation:fun-floatup .8s ease-out forwards;text-shadow:0 2px 6px #0008;z-index:3}
+.fun-sparkle{position:fixed;pointer-events:none;z-index:70;font-size:20px;animation:fun-sparkle .75s ease-out forwards}
+.fun-combo{color:#b8860b}
+.holiday-board.hype{border-color:transparent;background:linear-gradient(var(--board-paper),var(--board-paper)) padding-box,linear-gradient(90deg,#ff5368,#ffd35c,#55e18b,#66c6ff,#f18df0,#ff5368) border-box;background-size:auto,200% 100%;animation:fun-rainbow 2.2s linear infinite}
+.holiday-board.hype .fun-card,.holiday-board.hype .holiday-card{animation:fun-dance .9s ease-in-out infinite}
+.holiday-board.hype .fun-grid .fun-card:nth-child(2){animation-delay:.12s}.holiday-board.hype .fun-grid .fun-card:nth-child(3){animation-delay:.24s}.holiday-board.hype .fun-grid .fun-card:nth-child(4){animation-delay:.36s}.holiday-board.hype .fun-grid .fun-card:nth-child(5){animation-delay:.48s}
+.holiday-board.hype .holiday-lights .bulb{animation-duration:1.4s}
+.fun-rain{position:fixed;inset:0;pointer-events:none;z-index:65;overflow:hidden}
+.fun-rain i{position:absolute;top:-40px;font-style:normal;animation:fun-confetti-fall 3s ease-in forwards}
+@media(prefers-reduced-motion:reduce){.fun-card,.fun-crown,.fun-badge,.fun-mascot,.fun-podium .p1,.holiday-board.hype,.holiday-board.hype .fun-card,.holiday-board.hype .holiday-card{animation:none}.fun-ticker-track{animation:none}.fun-rain,.fun-sparkle{display:none}}
+
 </style></head><body><header><div class="wrap"><div class="brand"><i></i>Store Pulse<small>PERFORMANCE WORKSPACE</small></div><nav><button class="active" data-page="home">Overview</button><button data-page="team">Team</button><button data-page="history">History</button></nav><button aria-label="Toggle dark mode" class="iconbtn" id="theme">◐</button><button class="iconbtn" id="fun" aria-pressed="false">Fun</button><button class="iconbtn" id="other" title="Other location">↗</button></div></header><main class="wrap shell"><div class="hero"><div><div class="eyebrow" id="location">Cinnaminson · Store Pulse</div><h1 id="title">December 2026</h1><p class="muted" id="subtitle">Connecting to live data…</p></div><div class="toolbar"><span class="tag" id="status">Connecting</span><button class="btn" id="refresh">Refresh</button></div></div><div class="notice" hidden="" id="error"></div><section id="home"><section class="panel huddle-panel" aria-label="Today's huddle"><div id="huddleHome">Loading today's huddle…</div></section><div class="notice" id="pending">December goals and commission rules are pending. No estimates or attainment until confirmed.</div><div class="grid" id="cards"></div><section class="panel standalone-entry" aria-labelledby="standalone-entry-title"><div><h2 id="standalone-entry-title">Commission calculator</h2><p class="muted">Enter your own numbers to estimate December seller pay.</p></div><button class="btn primary" id="openStandalone" type="button">Open calculator</button></section><div class="panel"><h2>Rep coaching cards</h2><div class="repgrid" id="reps"></div><p class="foot">Rep results and official location totals are separate. Do not sum cross-store rep activity into the store report.</p></div><div class="panel"><div class="toolbar"><h2 style="margin:0">Store metrics</h2><span class="push muted" id="storeLabel"></span></div><div id="storeTable"></div></div></section><section hidden id="holidayPage"><div class="holiday-board" id="holidayBoard"></div></section><section hidden="" id="team"><div class="panel"><div class="toolbar"><h2 style="margin:0">Team scoreboard</h2><select aria-label="Rep" class="push" id="repSelect"><option value="all">All reps</option></select></div><div id="teamTable"></div><div class="notice" id="repComp" style="margin-top:15px">Commission rules pending.</div></div></section><section id="repPage" hidden><div class="panel" id="repPageContent"></div></section><section hidden="" id="history"><div class="panel" id="explorerPanel"><div class="explorer-head"><div><div class="eyebrow">Pulse Intelligence</div><h2>Performance, in perspective.</h2><p class="muted">Choose a person, compare periods, explore trends or model earnings. No typing needed.</p></div><span class="tag" id="exCoverage">Loading archive…</span></div><div aria-label="Analysis tools" class="pi-tabs" id="piTabs"><button data-view="performance">Performance</button><button class="active" data-view="compare">Compare</button><button data-view="trend">Trends</button><button data-view="whatif">What If</button><button data-view="archives">Archives</button><button data-view="search">Raw search</button></div><p class="exstatus" id="exStatus" role="status"></p><div id="piWorkspace"></div></div><div hidden="" id="rawWorkspace"><div class="panel"><div class="eyebrow">Search workspace</div><h2>Find a performance record · tap to open</h2><p class="muted">Search by person, location, metric, month, or source. Search the archive or tap a result to open its full monthly scorecard.</p><input aria-label="Search history" class="search" id="query" placeholder="Try: Gio November AIA, Cinnaminson trade, TJ CSAT"/><div class="toolbar"><div class="field"><label for="period">Month</label><select id="period"><option value="all">All saved months</option></select></div><div class="field"><label for="person">Subject</label><select id="person"><option value="all">Everyone / stores</option></select></div><div class="field"><label for="metric">KPI</label><select id="metric"><option value="all">All metrics</option></select></div><div class="field"><label for="sort">Sort by</label><select id="sort"><option value="recent">Newest first</option><option value="old">Oldest first</option><option value="name">Subject</option><option value="high">Highest value (one KPI)</option><option value="low">Lowest value (one KPI)</option></select></div></div><div class="toolbar"><button class="btn" id="clear">Clear filters</button><button class="btn" id="export">Export results CSV</button><span class="push muted" id="resultCount"></span></div><div id="results"></div></div><div class="split"><div class="panel"><h2>Compare / trend</h2><p class="muted">Choose one KPI to compare matching records. Rates are never summed or averaged automatically.</p><div class="empty" id="trend">Select a KPI.</div></div><div class="panel"><h2>Daily snapshots</h2><p class="muted">Select a month and one subject to see saved month-to-date checkpoints, not daily sales.</p><div class="empty" id="snapshots">Select a month and subject.</div></div></div></div></section><footer class="foot">Store Pulse · mySUCCESS actuals · Estimates are not official payroll.</footer></main><div class="rep-dock" id="repDock" role="navigation" aria-label="Quick store and rep navigation"><button data-quick="store" class="active">Cinnaminson</button><button data-quick="gio">Gio</button><button data-quick="gage">Gage</button><button data-quick="tj">TJ</button></div><dialog class="exdialog" id="exDetail"><div class="toolbar no-print"><span class="eyebrow">Historical scorecard</span><button class="btn push ex-small" id="exPrint">Print</button><button class="btn ex-small" id="exClose">Close ×</button></div><div id="exDetailBody"></div></dialog><script>
 'use strict';const URL='https://uwomiirfvllcafijmkmk.supabase.co',KEY='sb_publishable_UMb8Nb5DG0w1dv9h5W5-2Q_0PinuBV4';const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const defs=[['ppv','PPV / Voice','count','voice activation new lines'],['ppv_close','PPV Close','pct','voice conversion'],['protectadvantage_rate','Insurance','pct','protection protect advantage pa'],['nextup_rate','Next Up','pct','nextup anytime'],['premium_loading_rate','Premium','pct','premium unlimited loading'],['aia_posted','AIA Posted','count','internet air posted'],['aia_gross','AIA Gross Adds','count','internet air gross adds'],['aia_submits','AIA Submitted','count','submissions'],['aia_close','AIA Close','pct','internet conversion'],['accessory_revenue','Accessory Revenue','money','accessories acc rev'],['acc_per_opp','Accessory Rev/OPP','money','accessories per opportunity'],['upgrades','Upgrades','count','upgrade'],['connected_devices','Connected Devices','count','data tablet watch'],['htp','HTP','count','home tech protection'],['htp_close','HTP Close','pct','home tech attachment'],['csat','CSAT','pct','customer satisfaction'],['opps','Opportunities','count','opp count'],['traffic','Traffic','count','visits'],['aia_green_checks','AIA Green Checks','count','eligible internet'],['trade_rate','Trade-In','pct','trade attachment']];const D=Object.fromEntries(defs.map(a=>[a[0],a]));const S={month:'2026-12',months:[],people:[],store:{},reps:[],goals:[],comp:{},config:{},history:[],snapshots:[],coaching:[],snapshotsCurrent:[],local:'cin',page:'home',filtered:[],historyLoaded:false};const BM=[{rep_id:'vikash',display_name:'Kash'},{rep_id:'sophia',display_name:'Sophia'},{rep_id:'kayla',display_name:'Kayla'}];const money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});const fmt=(k,v)=>v==null||v===''||!Number.isFinite(Number(v))?'—':D[k]?.[2]==='pct'?Number(v).toLocaleString('en-US',{maximumFractionDigits:2})+'%':D[k]?.[2]==='money'?money(v):Number(v).toLocaleString('en-US',{maximumFractionDigits:2});const ratio=(a,b)=>a!=null&&Number(b)>0?100*Number(a)/Number(b):null;const normalize=r=>({...r,protectadvantage_rate:r.protectadvantage_rate??r.insurance_rate,connected_devices:r.connected_devices??r.data,aia_close:r.aia_close??ratio(r.aia_submits,r.aia_green_checks),htp_close:r.htp_close??ratio(r.htp,r.htp_eligible_opps)});const monthName=m=>new Date(m+'-15T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});async function api(path){const res=await fetch(URL+'/rest/v1/'+path,{headers:{apikey:KEY,Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('Database returned '+res.status);return res.json()}async function edge(payload){const res=await fetch(URL+'/functions/v1/store-pulse-intelligence',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({...payload})});const d=await res.json().catch(()=>({}));if(!res.ok)throw Error(d.error||'Historical service returned '+res.status);return d}function table(headers,rows){return rows.length?'<div class="tablebox"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="empty">No matching records.</div>'}function getGoal(k,id){return S.goals.find(g=>g.metric_key===k&&((id==='store'&&g.scope==='store')||(id!=='store'&&g.rep_id===id)))?.target??null}function displayPeople(){return S.local==='cin'?S.people.filter(p=>p.active):BM}function currentRow(id){return S.local==='cin'?normalize(id==='store'?S.store:S.reps.find(r=>r.rep_id===id)||{}):normalize(S.bmCurrent?.[id]||{})}function isReady(){return S.local==='cin'?!!S.months.find(x=>x.month===S.month)?.snapshot_date:!!S.bmCurrent}function showPage(page){if(page!=='holidayPage'&&typeof funStopGame==='function')funStopGame();S.page=page;['home','team','history','repPage','holidayPage'].forEach(p=>$(p).hidden=p!==page);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='history')loadHistory();if(page==='team')renderTeam();if(page==='repPage')renderRepPage();const isHoliday=page==='holidayPage';$('fun').textContent=isHoliday?'Classic':'Fun';$('fun').setAttribute('aria-pressed',String(isHoliday));if(isHoliday)renderHoliday(true);else stopHolidayParade();syncRepDock()}
 /* Phase 1 coaching layer: huddle home + rep coaching cards.
@@ -527,11 +574,14 @@ function funQuestsHtml(){
 }
 function funExtrasHtml(clock){
  const snow=Array.from({length:36},(_,i)=>'<i style="left:'+((i*37)%100)+'%;font-size:'+(10+(i%4)*5)+'px;animation-duration:'+(7+(i%6))+'s;animation-delay:-'+(i%9)+'s">❄</i>').join('');
+ const tickerItems=displayPeople().map(p=>{const c=liveSeller(p.rep_id);return p.display_name+' '+(c.error?'':money(c.total))}).join('  ★  ');
  return '<div class="fun-snow" aria-hidden="true">'+snow+'</div>'+
+ '<div class="fun-mascot-row"><button type="button" class="fun-mascot" data-fun-mascot aria-label="Tap Pulse the mascot"><span class="eyes"></span><span class="cheeks"></span><span class="mouth"></span></button><div class="fun-bubble"><span id="funQuip">I\'m Pulse. Tap me, spin a challenge, or hit HYPE MODE.</span><small>Fun mode coach · no chargebacks were harmed</small></div></div>'+
+ '<div class="fun-ticker" aria-hidden="true"><span class="fun-ticker-track">★ '+esc(tickerItems)+'  ★  Catch the Green Checks champion gets bragging rights  ★  Gio hit the max multiplier  ★  '+esc(tickerItems)+'  ★  Catch the Green Checks champion gets bragging rights  ★  Gio hit the max multiplier  ★</span></div>'+
  '<div class="fun-grid">'+funBosses(clock)+funPodium()+
  '<article class="fun-card"><h2>Spin today\'s challenge</h2><p class="fun-challenge" id="funChallenge">Tap spin. No take-backs.</p><div class="holiday-actions"><button type="button" data-fun-spin>Spin challenge</button><button type="button" data-fun-confetti>Confetti cannon</button></div></article>'+
  funQuestsHtml()+
- '<article class="fun-card"><h2>Catch the Green Checks</h2><div class="fun-game-head"><span id="funScore">Score 0</span><span id="funTimer">20s</span><span id="funBest"></span></div><div class="fun-arena" id="funArena"><p style="color:#dff3e4;text-align:center;padding:110px 16px;margin:0">Tap green checks ✓ and gold stars ★.<br>Avoid red chargebacks ✕.</p></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-fun-game>Start 20-second round</button></div></article>'+
+ '<article class="fun-card"><h2>Catch the Green Checks</h2><div class="fun-game-head"><span id="funScore">Score 0</span><span class="fun-combo" id="funCombo"></span><span id="funTimer">20s</span><span id="funBest"></span></div><div class="fun-arena" id="funArena"><p style="color:#dff3e4;text-align:center;padding:110px 16px;margin:0">Tap green checks ✓ and gold stars ★.<br>Avoid red chargebacks ✕.</p></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-fun-game>Start 20-second round</button></div></article>'+
  '</div>';
 }
 function funConfetti(){
@@ -541,11 +591,11 @@ function funConfetti(){
  wrap.innerHTML=Array.from({length:90},(_,i)=>'<i style="left:'+((i*53)%100)+'%;background:'+colors[i%colors.length]+';animation-delay:'+((i%20)/14)+'s;transform:rotate('+((i*47)%360)+'deg)"></i>').join('');
  document.body.append(wrap);setTimeout(()=>wrap.remove(),3400);
 }
-const funGame={timers:[],score:0,playing:false};
+const funGame={timers:[],score:0,combo:0,playing:false};
 function funStopGame(){for(const timer of funGame.timers)clearTimeout(timer);funGame.timers=[];funGame.playing=false}
 function funStartGame(){
  const arena=$('funArena');if(!arena)return;
- funStopGame();funGame.score=0;funGame.playing=true;
+ funStopGame();funGame.score=0;funGame.combo=0;funGame.playing=true;
  arena.innerHTML='';
  const scoreEl=$('funScore'),timerEl=$('funTimer'),bestEl=$('funBest');
  let best=0;try{best=Number(localStorage.getItem('sp-green-check-best')||0)}catch{}
@@ -562,8 +612,18 @@ function funStartGame(){
   btn.setAttribute('aria-label',kind==='red'?'Chargeback, avoid':'Catch');
   btn.style.left=(10+Math.random()*80)+'%';btn.style.top=(12+Math.random()*76)+'%';
   btn.onclick=()=>{
-   funGame.score+=kind==='green'?1:kind==='gold'?3:-2;
+   const points=kind==='green'?1:kind==='gold'?3:-2;
+   funGame.score+=points;
+   funGame.combo=kind==='red'?0:funGame.combo+1;
+   if(kind!=='red'&&funGame.combo>0&&funGame.combo%5===0){funGame.score+=2;funSay('Combo x'+funGame.combo+'! Bonus +2. You are cooking.')}
    if(scoreEl)scoreEl.textContent='Score '+funGame.score;
+   const comboEl=$('funCombo');if(comboEl)comboEl.textContent=funGame.combo>=3?'🔥 Combo x'+funGame.combo:'';
+   const float=document.createElement('span');float.className='fun-float';
+   float.textContent=(points>0?'+':'')+points;float.style.left=btn.style.left;float.style.top=btn.style.top;
+   float.style.color=kind==='red'?'#ff8a94':kind==='gold'?'#ffd35c':'#8bf0ae';
+   arena.append(float);setTimeout(()=>float.remove(),820);
+   if(kind==='red'){arena.classList.remove('shake');void arena.offsetWidth;arena.classList.add('shake');funBeep(150,0.16,'sawtooth',0.06)}
+   else funBeep(kind==='gold'?1180:760+funGame.combo*35,0.09,'sine',0.05);
    btn.remove();
   };
   arena.append(btn);
@@ -579,8 +639,54 @@ function funStartGame(){
  },20000));
 }
 
+
+/* Fun mode v2 interactions */
+const funQuips=[
+ 'Green checks are just customers who have not met you yet.',
+ 'Premium first. Cheap plan second. Confidence always.',
+ 'A quote left open is a commission left on the table.',
+ 'Bundle it like you mean it: case, screen, charger.',
+ 'Gio is at max multiplier. Somebody go catch him.',
+ 'Check the address. Worst case, they say no to free information.',
+ 'Nobody leaves with a naked phone. Nobody.',
+ 'HTP math beats HTP pitch. Show the savings.',
+ 'Quest XP does not pay rent, but bragging rights are forever.',
+ 'Tap HYPE MODE. You know you want to.'
+];
+let funQuipTimer=null,funSoundOn=false,funAudio=null;
+function funBeep(freq,dur=0.09,type='sine',gain=0.05){
+ if(!funSoundOn)return;
+ try{
+  funAudio=funAudio||new (window.AudioContext||window.webkitAudioContext)();
+  const o=funAudio.createOscillator(),g=funAudio.createGain();
+  o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,funAudio.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001,funAudio.currentTime+dur);
+  o.connect(g).connect(funAudio.destination);o.start();o.stop(funAudio.currentTime+dur);
+ }catch{}
+}
+function funSay(text){
+ const el=$('funQuip');if(el)el.textContent=text||funQuips[Math.floor(Math.random()*funQuips.length)];
+}
+function funEmojiRain(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const icons=['🎉','⭐','✓','📱','🏆','❄️','🔥','💸'];
+ const wrap=document.createElement('div');wrap.className='fun-rain';wrap.setAttribute('aria-hidden','true');
+ wrap.innerHTML=Array.from({length:42},(_,i)=>'<i style="left:'+((i*61)%100)+'%;font-size:'+(20+(i%4)*9)+'px;animation-delay:'+((i%18)/12)+'s">'+icons[i%icons.length]+'</i>').join('');
+ document.body.append(wrap);setTimeout(()=>wrap.remove(),4200);
+}
+function funSparkle(x,y){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let i=0;i<5;i++){
+  const s=document.createElement('span');s.className='fun-sparkle';s.textContent=['✨','⭐','✓'][i%3];
+  s.style.left=(x+(Math.random()*56-28))+'px';s.style.top=(y+(Math.random()*30-15))+'px';
+  document.body.append(s);setTimeout(()=>s.remove(),800);
+ }
+}
+
 function renderHoliday(play=false){
  stopHolidayParade();
+ if(funQuipTimer)clearInterval(funQuipTimer);
+ funQuipTimer=setInterval(()=>{if(S.page==='holidayPage')funSay()},6000);
  const clock=rcPaceInfo(),board=$('holidayBoard'),people=displayPeople();
  if(holiday.selected!=='store'&&!people.some(p=>p.rep_id===holiday.selected))holiday.selected='store';
  board.dataset.selection=holiday.selected;
@@ -588,7 +694,7 @@ function renderHoliday(play=false){
  const expectations=S.local==='cin'&&focus?.month===S.month?focus.expectations:null;
  const minimums=expectations?'<p><b>Andy’s December minimums</b> · '+esc(expectations.ppv+' PPV · '+expectations.aia+' AIA · '+expectations.upgrades+' upgrades · '+expectations.data+' data')+'</p>':'';
  const buttons=S.local==='bm'?'<div class="holiday-actions">'+[{rep_id:'store',display_name:'Browns Mills'},...people].map(p=>'<button type="button" data-holiday-select="'+esc(p.rep_id)+'" aria-pressed="'+(holiday.selected===p.rep_id)+'">'+esc(p.display_name)+'</button>').join('')+'</div>':'';
- board.innerHTML='<div class="holiday-lights">'+holidayLights()+'</div><div class="holiday-head"><div><h1>Fun mode · Holiday whiteboard</h1><p>'+esc(clock.date?'Through '+clock.date:'Awaiting first report')+'</p></div><div class="holiday-actions"><button type="button" data-holiday-play>Send in Jack</button><button type="button" data-fun-confetti>Confetti</button></div></div>'+
+ board.innerHTML='<div class="holiday-lights">'+holidayLights()+'</div><div class="holiday-head"><div><h1>Fun mode · Holiday whiteboard</h1><p>'+esc(clock.date?'Through '+clock.date:'Awaiting first report')+'</p></div><div class="holiday-actions"><button type="button" data-holiday-play>Send in Jack</button><button type="button" data-fun-confetti>Confetti</button><button type="button" data-fun-hype>HYPE MODE</button><button type="button" data-fun-sound aria-pressed="false">Sound: off</button></div></div>'+
   '<aside class="holiday-coaching"><strong>Routine visit? Offer a quick account audit.</strong><span>'+esc(holidayFallbackCoaching)+'</span>'+minimums+'</aside>'+buttons+
   funExtrasHtml(clock)+holidayStoreCard(clock)+'<div class="holiday-reps">'+people.map(p=>holidayRepCard(p,clock)).join('')+'</div>';
  const replay=board.querySelector('[data-holiday-play]');
@@ -609,11 +715,21 @@ $('holidayBoard').addEventListener('click',event=>{
  if(event.target.closest('[data-holiday-play]'))playHolidayParade('gap');
  if(event.target.closest('[data-fun-confetti]'))funConfetti();
  if(event.target.closest('[data-fun-spin]')){
-  const el=$('funChallenge');let spins=0;
-  const spin=()=>{el.textContent=funChallenges[Math.floor(Math.random()*funChallenges.length)];spins++;if(spins<12)setTimeout(spin,70+spins*22);else funConfetti()};
+  const el=$('funChallenge');let spins=0;el.classList.add('spinning');el.classList.remove('landed');
+  const spin=()=>{el.textContent=funChallenges[Math.floor(Math.random()*funChallenges.length)];funBeep(500+spins*45,0.05,'triangle',0.035);spins++;if(spins<14)setTimeout(spin,60+spins*24);else{el.classList.remove('spinning');el.classList.add('landed');funConfetti();funBeep(990,0.18,'triangle',0.06);funSay('Challenge locked in. No take-backs.')}};
   spin();
  }
  if(event.target.closest('[data-fun-game]'))funStartGame();
+ if(event.target.closest('[data-fun-mascot]')){funSay();funConfetti();funBeep(880,0.12,'triangle',0.06)}
+ if(event.target.closest('[data-fun-hype]')){
+  const board=$('holidayBoard'),on=board.classList.toggle('hype');
+  event.target.closest('[data-fun-hype]').textContent=on?'HYPE: ON 🔥':'HYPE MODE';
+  if(on){funEmojiRain();funConfetti();playHolidayParade('all');funSay('HYPE MODE. Everybody dance, then everybody sell.');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>funBeep(f,0.16,'triangle',0.07),i*130))}
+  else funSay('Hype off. Back to your regularly scheduled selling.');
+ }
+ const soundBtn=event.target.closest('[data-fun-sound]');
+ if(soundBtn){funSoundOn=!funSoundOn;soundBtn.textContent='Sound: '+(funSoundOn?'on 🔊':'off');soundBtn.setAttribute('aria-pressed',String(funSoundOn));if(funSoundOn)funBeep(880,0.12,'triangle',0.06)}
+ if(event.clientX)funSparkle(event.clientX,event.clientY);
  const quest=event.target.closest('[data-fun-quest]');
  if(quest){
   const key='sp-quests-'+new Date().toISOString().slice(0,10)+'-'+holiday.selected;
