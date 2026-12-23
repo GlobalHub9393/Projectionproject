@@ -248,6 +248,36 @@ body.dark .coach-mult.low{background:#4a2620;color:#ff9e8c}
 .ranker-badge{display:inline-block;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-weight:800;font-size:12px}
 @media(max-width:700px){.calc-grid{grid-template-columns:1fr 1fr}}
 
+
+/* Facing Frenzy + Next Up Inspector */
+.face-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;padding:12px;background:linear-gradient(180deg,#334155,#1e293b);border-radius:14px;min-height:220px}
+.face-case{aspect-ratio:.62;border-radius:8px;border:2px solid rgba(255,255,255,.35);cursor:pointer;transition:transform .18s;position:relative}
+.face-case::after{content:"";position:absolute;inset:18% 22%;border-radius:6px;background:rgba(255,255,255,.35)}
+.face-case.crooked{transform:rotate(14deg) translateY(4px)}
+.face-case.crooked2{transform:rotate(-11deg) translateY(-3px)}
+.face-case.missing{opacity:.25;border-style:dashed}
+.face-case.faced{transform:none;outline:3px solid #4ade80}
+.andy-wrap{display:flex;gap:14px;align-items:center;margin-top:12px}
+.andy{width:74px;height:74px;border-radius:50%;background:#fcd9b8;border:3px solid #92400e;position:relative;flex:none;animation:andyBob 1s ease-in-out infinite alternate}
+.andy::before{content:"";position:absolute;left:14px;right:14px;top:-8px;height:26px;border-radius:50% 50% 0 0;background:#1d4ed8}
+.andy .eye{position:absolute;top:30px;width:13px;height:17px;background:#fff;border-radius:50%;border:1px solid #333}
+.andy .eye::after{content:"";position:absolute;left:4px;top:6px;width:4px;height:4px;border-radius:50%;background:#111}
+.andy .eye.l{left:18px}.andy .eye.r{right:18px}
+.andy .mouth{position:absolute;left:50%;bottom:13px;width:26px;height:12px;transform:translateX(-50%);border-bottom:3px solid #7c2d12;border-radius:50%}
+@keyframes andyBob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+.nu-phone{width:min(190px,60vw);aspect-ratio:.5;margin:10px auto;border-radius:26px;border:6px solid #111827;background:linear-gradient(160deg,#38bdf8,#6366f1 55%,#ec4899);position:relative;overflow:hidden}
+.nu-notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:64px;height:16px;border-radius:999px;background:#111827}
+.nu-crack{position:absolute;inset:0;background:
+ linear-gradient(24deg,transparent 46%,rgba(255,255,255,.95) 47%,transparent 49%),
+ linear-gradient(-38deg,transparent 58%,rgba(255,255,255,.9) 59%,transparent 61%),
+ linear-gradient(71deg,transparent 34%,rgba(255,255,255,.85) 35%,transparent 37%)}
+.nu-pixels{position:absolute;inset:0;background-image:radial-gradient(circle,#000 2.2px,transparent 2.6px);background-size:34px 42px;background-position:8px 20px}
+.nu-cam{position:absolute;top:38px;left:14px;width:34px;height:34px;border-radius:50%;background:#111827;border:3px solid rgba(255,255,255,.7)}
+.nu-cam.broken::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:#f87171;font-weight:900;font-size:22px}
+.nu-label{text-align:center;font-weight:800}
+.fun-card:fullscreen{overflow:auto;padding:22px;background:var(--panel)}
+@media(prefers-reduced-motion:reduce){.andy{animation:none}.face-case{transition:none}}
+
 </style></head><body><header><div class="wrap"><div class="brand"><i></i>Store Pulse<small>PERFORMANCE WORKSPACE</small></div><nav><button class="active" data-page="selectPage">Home</button><button data-page="home">Cinnaminson</button><button data-page="team">Team</button><button data-page="storesPage">All Stores</button><button data-page="history">History</button></nav><button aria-label="Toggle dark mode" class="iconbtn" id="theme">◐</button><button class="iconbtn" id="fun" aria-pressed="false">Fun</button><button class="iconbtn" id="other" title="Other location">↗</button></div></header><main class="wrap shell"><div class="hero"><div><div class="eyebrow" id="location">Global Wireless · Store Pulse</div><h1 id="title">December 2026</h1><p class="muted" id="subtitle">Connecting to live data…</p></div><div class="toolbar"><span class="tag" id="status">Connecting</span><button class="btn" id="refresh">Refresh</button></div></div><div class="notice" hidden="" id="error"></div><section id="selectPage"><div class="hero"><div><div class="eyebrow">Global Wireless · Store Pulse</div><h1>Pick your store</h1><p class="muted" id="selectSub">Loading stores and reps…</p></div></div><div class="sortbar" id="storeSortBar"></div><div class="store-grid" id="selectStoreGrid"></div><div class="panel" style="margin-top:16px"><h2>Or pick yourself</h2><input class="search" id="repSearch" type="search" placeholder="Search your name…" aria-label="Search reps"><div class="sortbar" id="repSortBar"></div><div class="rep-picker" id="repPicker"></div></div></section><section id="storeViewPage" hidden></section><section id="repViewPage" hidden></section><section id="home" hidden><section class="panel huddle-panel" aria-label="Today's huddle"><div id="huddleHome">Loading today's huddle…</div></section><div class="notice" id="pending">December goals and commission rules are pending. No estimates or attainment until confirmed.</div><div class="grid" id="cards"></div><section class="panel standalone-entry" aria-labelledby="standalone-entry-title"><div><h2 id="standalone-entry-title">Commission calculator</h2><p class="muted">Enter your own numbers to estimate December seller pay.</p></div><button class="btn primary" id="openStandalone" type="button">Open calculator</button></section><div class="panel"><h2>Rep coaching cards</h2><div class="repgrid" id="reps"></div><p class="foot">Rep results and official location totals are separate. Do not sum cross-store rep activity into the store report.</p></div><div class="panel"><div class="toolbar"><h2 style="margin:0">Store metrics</h2><span class="push muted" id="storeLabel"></span></div><div id="storeTable"></div></div></section><section hidden id="holidayPage"><div class="holiday-board" id="holidayBoard"></div></section><section id="storesPage" hidden><div class="hero"><div><div class="eyebrow">Global Wireless · all stores</div><h1>All Stores</h1><p class="muted" id="storesSub">Loading store numbers…</p></div></div><div class="toolbar"><button class="btn active" type="button" data-store-sort="score">Pace score</button><button class="btn" type="button" data-store-sort="ppv">PPV</button><button class="btn" type="button" data-store-sort="aia_posted">AIA</button><button class="btn" type="button" data-store-sort="accessory_revenue">Accessories</button><button class="btn" type="button" data-store-sort="aia_close">AIA close</button></div><div class="store-grid" id="storeGrid"></div><div class="panel store-detail" id="storeDetail" hidden></div><p class="foot">Store totals are official location numbers. Rep totals follow the person, so floaters mean rep sums will not always tie to a store total.</p></section><section hidden="" id="team"><div class="panel"><div class="toolbar"><h2 style="margin:0">Team scoreboard</h2><select aria-label="Rep" class="push" id="repSelect"><option value="all">All reps</option></select></div><div id="teamTable"></div><div class="notice" id="repComp" style="margin-top:15px">Commission rules pending.</div></div></section><section id="repPage" hidden><div class="panel" id="repPageContent"></div></section><section hidden="" id="history"><div class="panel" id="explorerPanel"><div class="explorer-head"><div><div class="eyebrow">Pulse Intelligence</div><h2>Performance, in perspective.</h2><p class="muted">Choose a person, compare periods, explore trends or model earnings. No typing needed.</p></div><span class="tag" id="exCoverage">Loading archive…</span></div><div aria-label="Analysis tools" class="pi-tabs" id="piTabs"><button data-view="performance">Performance</button><button class="active" data-view="compare">Compare</button><button data-view="trend">Trends</button><button data-view="whatif">What If</button><button data-view="archives">Archives</button><button data-view="search">Raw search</button></div><p class="exstatus" id="exStatus" role="status"></p><div id="piWorkspace"></div></div><div hidden="" id="rawWorkspace"><div class="panel"><div class="eyebrow">Search workspace</div><h2>Find a performance record · tap to open</h2><p class="muted">Search by person, location, metric, month, or source. Search the archive or tap a result to open its full monthly scorecard.</p><input aria-label="Search history" class="search" id="query" placeholder="Try: Gio November AIA, Cinnaminson trade, TJ CSAT"/><div class="toolbar"><div class="field"><label for="period">Month</label><select id="period"><option value="all">All saved months</option></select></div><div class="field"><label for="person">Subject</label><select id="person"><option value="all">Everyone / stores</option></select></div><div class="field"><label for="metric">KPI</label><select id="metric"><option value="all">All metrics</option></select></div><div class="field"><label for="sort">Sort by</label><select id="sort"><option value="recent">Newest first</option><option value="old">Oldest first</option><option value="name">Subject</option><option value="high">Highest value (one KPI)</option><option value="low">Lowest value (one KPI)</option></select></div></div><div class="toolbar"><button class="btn" id="clear">Clear filters</button><button class="btn" id="export">Export results CSV</button><span class="push muted" id="resultCount"></span></div><div id="results"></div></div><div class="split"><div class="panel"><h2>Compare / trend</h2><p class="muted">Choose one KPI to compare matching records. Rates are never summed or averaged automatically.</p><div class="empty" id="trend">Select a KPI.</div></div><div class="panel"><h2>Daily snapshots</h2><p class="muted">Select a month and one subject to see saved month-to-date checkpoints, not daily sales.</p><div class="empty" id="snapshots">Select a month and subject.</div></div></div></div></section><footer class="foot">Store Pulse · mySUCCESS actuals · Estimates are not official payroll.</footer></main><div class="rep-dock" id="repDock" hidden role="navigation" aria-label="Quick store and rep navigation"><button data-quick="store" class="active">Cinnaminson</button><button data-quick="gio">Gio</button><button data-quick="gage">Gage</button><button data-quick="tj">TJ</button></div><dialog class="exdialog" id="exDetail"><div class="toolbar no-print"><span class="eyebrow">Historical scorecard</span><button class="btn push ex-small" id="exPrint">Print</button><button class="btn ex-small" id="exClose">Close ×</button></div><div id="exDetailBody"></div></dialog><script>
 'use strict';const URL='https://uwomiirfvllcafijmkmk.supabase.co',KEY='sb_publishable_UMb8Nb5DG0w1dv9h5W5-2Q_0PinuBV4';const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const defs=[['ppv','PPV / Voice','count','voice activation new lines'],['ppv_close','PPV Close','pct','voice conversion'],['protectadvantage_rate','Insurance','pct','protection protect advantage pa'],['nextup_rate','Next Up','pct','nextup anytime'],['premium_loading_rate','Premium','pct','premium unlimited loading'],['aia_posted','AIA Posted','count','internet air posted'],['aia_gross','AIA Gross Adds','count','internet air gross adds'],['aia_submits','AIA Submitted','count','submissions'],['aia_close','AIA Close','pct','internet conversion'],['accessory_revenue','Accessory Revenue','money','accessories acc rev'],['acc_per_opp','Accessory Rev/OPP','money','accessories per opportunity'],['upgrades','Upgrades','count','upgrade'],['connected_devices','Connected Devices','count','data tablet watch'],['htp','HTP','count','home tech protection'],['htp_close','HTP Close','pct','home tech attachment'],['csat','CSAT','pct','customer satisfaction'],['opps','Opportunities','count','opp count'],['traffic','Traffic','count','visits'],['aia_green_checks','AIA Green Checks','count','eligible internet'],['trade_rate','Trade-In','pct','trade attachment']];const D=Object.fromEntries(defs.map(a=>[a[0],a]));const S={month:'2026-12',months:[],people:[],store:{},reps:[],goals:[],comp:{},config:{},history:[],snapshots:[],coaching:[],snapshotsCurrent:[],local:'cin',page:'selectPage',filtered:[],historyLoaded:false};const BM=[{rep_id:'kayla',display_name:'Kayla'},{rep_id:'sophia',display_name:'Sophia'}];const money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});const fmt=(k,v)=>v==null||v===''||!Number.isFinite(Number(v))?'—':D[k]?.[2]==='pct'?Number(v).toLocaleString('en-US',{maximumFractionDigits:2})+'%':D[k]?.[2]==='money'?money(v):Number(v).toLocaleString('en-US',{maximumFractionDigits:2});const ratio=(a,b)=>a!=null&&Number(b)>0?100*Number(a)/Number(b):null;const normalize=r=>({...r,protectadvantage_rate:r.protectadvantage_rate??r.insurance_rate,connected_devices:r.connected_devices??r.data,aia_close:r.aia_close??ratio(r.aia_submits,r.aia_green_checks),htp_close:r.htp_close??ratio(r.htp,r.htp_eligible_opps)});const monthName=m=>new Date(m+'-15T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});async function api(path){const res=await fetch(URL+'/rest/v1/'+path,{headers:{apikey:KEY,Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('Database returned '+res.status);return res.json()}async function edge(payload){const res=await fetch(URL+'/functions/v1/store-pulse-intelligence',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({...payload})});const d=await res.json().catch(()=>({}));if(!res.ok)throw Error(d.error||'Historical service returned '+res.status);return d}function table(headers,rows){return rows.length?'<div class="tablebox"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="empty">No matching records.</div>'}function getGoal(k,id){return S.goals.find(g=>g.metric_key===k&&((id==='store'&&g.scope==='store')||(id!=='store'&&g.rep_id===id)))?.target??null}function displayPeople(){return S.local==='cin'?S.people.filter(p=>p.active):BM}function currentRow(id){return S.local==='cin'?normalize(id==='store'?S.store:S.reps.find(r=>r.rep_id===id)||{}):normalize(S.bmCurrent?.[id]||{})}function isReady(){return S.local==='cin'?!!S.months.find(x=>x.month===S.month)?.snapshot_date:!!S.bmCurrent}function showPage(page){if(page!=='holidayPage'&&typeof funStopGame==='function')funStopGame();S.page=page;['selectPage','storeViewPage','repViewPage','home','team','history','repPage','holidayPage','storesPage'].forEach(p=>$(p).hidden=p!==page);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='history')loadHistory();if(page==='team')renderTeam();if(page==='storesPage')renderStores();if(page==='selectPage')renderSelect();if(page==='repPage')renderRepPage();const isHoliday=page==='holidayPage';$('fun').textContent=isHoliday?'Classic':'Fun';$('fun').setAttribute('aria-pressed',String(isHoliday));if(isHoliday)renderHoliday(true);else stopHolidayParade();syncRepDock()}
 /* Phase 1 coaching layer: huddle home + rep coaching cards.
@@ -644,7 +674,9 @@ function funExtrasHtml(clock){
  '<article class="fun-card"><h2>Spin today\'s challenge</h2><p class="fun-challenge" id="funChallenge">Tap spin. No take-backs.</p><div class="holiday-actions"><button type="button" data-fun-spin>Spin challenge</button><button type="button" data-fun-confetti>Confetti cannon</button></div></article>'+
  funQuestsHtml()+
  '<article class="fun-card"><h2>Catch the Green Checks</h2><div class="fun-game-head"><span id="funScore">Score 0</span><span class="fun-combo" id="funCombo"></span><span id="funTimer">20s</span><span id="funBest"></span></div><div class="fun-arena" id="funArena"><p style="color:#dff3e4;text-align:center;padding:110px 16px;margin:0">Tap green checks ✓ and gold stars ★.<br>Avoid red chargebacks ✕.</p></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-fun-game>Start 20-second round</button></div></article>'+
- '<article class="fun-card"><h2>📦 Cardboard Cleanup</h2><p class="cleanup-status" id="cbStatus">Tap each box to break it down, then drag the flat cardboard into the dumpster.</p><div class="cleanup-arena" id="cbArena"><div class="shelf"></div><div class="shelf two"></div><div class="cb-dumpster" id="cbDumpster"><div class="lid"></div><div class="bin">DUMPSTER</div></div></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-cb-reset>New pile of boxes</button></div><p class="muted">Real-life reminder: break down the cardboard and make the dumpster run.</p></article>'+
+ '<article class="fun-card" id="faceCard"><h2>🧱 Facing Frenzy</h2><div class="fun-game-head"><span id="faceScore">Faced 0</span><span id="faceTimer">10s</span><span id="faceBest"></span></div><p class="muted">Andy is walking in. Tap every crooked or missing case to face the wall before he gets here.</p><div class="face-wall" id="faceWall"><p style="color:#e2e8f0;grid-column:1/-1;text-align:center">Hit start. 10 seconds. Face them all.</p></div><div id="faceAndy"></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-face-start>Start 10-second round</button><button type="button" data-face-full>Full screen</button></div></article>'+
+ '<article class="fun-card"><h2>🔎 Next Up Inspector</h2><div class="fun-game-head"><span id="nuScore">Streak 0</span><span id="nuLives">Tries ♥♥♥</span><span id="nuBest"></span></div><p class="muted">Next Up trade-ins have to be perfect. Accept only flawless phones. One wrong call and you lose commission.</p><div id="nuStage"><p class="nu-label">Hit start and inspect like your commission depends on it. It does.</p></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-nu-start>Start inspecting</button><button type="button" data-nu-accept hidden>✓ Accept — perfect</button><button type="button" data-nu-reject hidden>✕ Reject — flawed</button></div></article>'+
+'<article class="fun-card"><h2>📦 Cardboard Cleanup</h2><p class="cleanup-status" id="cbStatus">Tap each box to break it down, then drag the flat cardboard into the dumpster.</p><div class="cleanup-arena" id="cbArena"><div class="shelf"></div><div class="shelf two"></div><div class="cb-dumpster" id="cbDumpster"><div class="lid"></div><div class="bin">DUMPSTER</div></div></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-cb-reset>New pile of boxes</button></div><p class="muted">Real-life reminder: break down the cardboard and make the dumpster run.</p></article>'+
  '<article class="fun-card"><h2>🧽 Spray &amp; Slay: Table Duty</h2><p class="cleanup-status" id="tblStatus">Germs on the table. Hit spray first, then drag your finger or mouse to wipe them away.</p><div class="table-arena" id="tblArena"><div class="table-top" id="tblTop"></div><div class="spray-mist" id="tblMist"></div><div class="wipe-cloth" id="tblCloth">🧽</div></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-tbl-spray>💨 Spray the table</button><button type="button" data-tbl-reset>Germs come back</button></div><p class="muted">Real-life reminder: spray and wipe the tables down.</p></article>'+
  '</div>';
 }
@@ -1169,6 +1201,96 @@ function wireRepCalc(r){
  $('calcReset').addEventListener('click',()=>openRep(r.rep_id));
  run();
 }
+
+
+/* Facing Frenzy */
+const faceState={left:0,total:0,faced:0,timer:null,playing:false};
+function faceBest(){const b=Number(localStorage.getItem('face-best')||0);const el=$('faceBest');if(el)el.textContent=b?'Best '+b:''}
+function faceStart(){
+ const wall=$('faceWall');if(!wall)return;
+ clearInterval(faceState.timer);
+ const total=12+Math.floor(Math.random()*13);
+ const colors=['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316'];
+ faceState.total=total;faceState.faced=0;faceState.playing=true;
+ const badCount=Math.max(5,Math.round(total*(0.45+Math.random()*0.3)));
+ const bad=new Set();while(bad.size<badCount)bad.add(Math.floor(Math.random()*total));
+ faceState.left=badCount;
+ wall.innerHTML=Array.from({length:total},(_,i)=>{
+  const isBad=bad.has(i),kind=isBad?['crooked','crooked2','missing'][Math.floor(Math.random()*3)]:'';
+  return '<button type="button" class="face-case '+kind+'" data-face-case="'+(isBad?'bad':'good')+'" style="background:'+colors[i%colors.length]+'" aria-label="Case '+(i+1)+'"></button>';
+ }).join('');
+ $('faceAndy').innerHTML='';
+ let secs=10;$('faceTimer').textContent=secs+'s';$('faceScore').textContent='Faced 0/'+badCount;
+ faceState.timer=setInterval(()=>{secs--;$('faceTimer').textContent=Math.max(0,secs)+'s';if(secs<=0)faceEnd()},1000);
+}
+function faceEnd(){
+ clearInterval(faceState.timer);faceState.playing=false;
+ const pct=faceState.total?faceState.faced/Math.max(1,faceState.faced+faceState.left):0;
+ const grade=pct>=1?'A+':pct>=0.85?'A':pct>=0.65?'B':pct>=0.45?'C':pct>=0.25?'D':'F';
+ const best=Math.max(Number(localStorage.getItem('face-best')||0),faceState.faced);
+ localStorage.setItem('face-best',String(best));faceBest();
+ $('faceAndy').innerHTML='<div class="andy-wrap"><div class="andy" aria-hidden="true"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div><div><strong>Andy grade: '+grade+'</strong><p class="muted" style="margin:4px 0 0">'+(pct>=1?'Wall looks perfect. Now sell more AIA.':faceState.left+' case'+(faceState.left===1?'':'s')+' still crooked. Face it, then sell more AIA.')+'</p></div></div>';
+ if(pct>=1&&typeof funConfetti==='function')funConfetti();
+}
+/* Next Up Inspector */
+const nuState={streak:0,lives:3,perfect:true,playing:false};
+const NU_DEFECTS=[
+ ['crack','Cracked screen'],['pixels','Dead pixels'],['camera','Broken camera'],
+ ['crack','Cracked back glass'],['pixels','Burn-in / dead pixels'],['camera','Camera lens shattered']
+];
+function nuBest(){const b=Number(localStorage.getItem('nu-best')||0);const el=$('nuBest');if(el)el.textContent=b?'Best streak '+b:''}
+function nuNext(){
+ const stage=$('nuStage');if(!stage)return;
+ nuState.perfect=Math.random()<0.45;
+ const defect=NU_DEFECTS[Math.floor(Math.random()*NU_DEFECTS.length)];
+ nuState.defect=nuState.perfect?null:defect;
+ stage.innerHTML='<div class="nu-phone"><span class="nu-notch"></span><span class="nu-cam'+(!nuState.perfect&&defect[0]==='camera'?' broken':'')+'"></span>'+
+  (!nuState.perfect&&defect[0]==='crack'?'<span class="nu-crack"></span>':'')+
+  (!nuState.perfect&&defect[0]==='pixels'?'<span class="nu-pixels"></span>':'')+
+  '</div><p class="nu-label">Perfect or flawed?</p>';
+ $('nuScore').textContent='Streak '+nuState.streak;
+ $('nuLives').textContent='Tries '+'♥'.repeat(Math.max(0,nuState.lives))+'♡'.repeat(Math.max(0,3-nuState.lives));
+}
+function nuStart(){
+ nuState.streak=0;nuState.lives=3;nuState.playing=true;
+ document.querySelector('[data-nu-accept]').hidden=false;
+ document.querySelector('[data-nu-reject]').hidden=false;
+ nuNext();
+}
+function nuGuess(accept){
+ if(!nuState.playing)return;
+ const right=accept===nuState.perfect;
+ if(right){nuState.streak++;nuNext();return}
+ nuState.lives--;
+ const why=nuState.perfect?'That one was perfect — you just turned away a clean Next Up.':'That phone had: '+nuState.defect[1]+'. Next Up has to be perfect.';
+ if(nuState.lives<=0){
+  nuState.playing=false;
+  const best=Math.max(Number(localStorage.getItem('nu-best')||0),nuState.streak);
+  localStorage.setItem('nu-best',String(best));nuBest();
+  $('nuStage').innerHTML='<p class="nu-label">💸 Commission lost.</p><p class="muted" style="text-align:center">'+why+'<br>Final streak: '+nuState.streak+'. Inspect slower, quote after.</p>';
+  $('nuLives').textContent='Tries ♡♡♡';
+  document.querySelector('[data-nu-accept]').hidden=true;
+  document.querySelector('[data-nu-reject]').hidden=true;
+  return;
+ }
+ $('nuStage').innerHTML='<p class="nu-label">💸 Wrong — commission hit.</p><p class="muted" style="text-align:center">'+why+'<br>'+nuState.lives+' tr'+(nuState.lives===1?'y':'ies')+' left.</p>';
+ $('nuLives').textContent='Tries '+'♥'.repeat(nuState.lives)+'♡'.repeat(3-nuState.lives);
+ setTimeout(()=>{if(nuState.playing)nuNext()},1400);
+}
+document.addEventListener('click',event=>{
+ if(event.target.closest('[data-face-start]'))faceStart();
+ if(event.target.closest('[data-face-full]')){const card=$('faceCard');if(card&&card.requestFullscreen)card.requestFullscreen().catch(()=>{})}
+ const faceCase=event.target.closest('[data-face-case]');
+ if(faceCase&&faceState.playing&&faceCase.dataset.faceCase==='bad'&&!faceCase.classList.contains('faced')){
+  faceCase.classList.remove('crooked','crooked2','missing');faceCase.classList.add('faced');
+  faceState.faced++;faceState.left--;
+  $('faceScore').textContent='Faced '+faceState.faced+'/'+(faceState.faced+faceState.left);
+  if(faceState.left<=0)faceEnd();
+ }
+ if(event.target.closest('[data-nu-start]'))nuStart();
+ if(event.target.closest('[data-nu-accept]'))nuGuess(true);
+ if(event.target.closest('[data-nu-reject]'))nuGuess(false);
+});
 
 function renderHoliday(play=false){
  stopHolidayParade();
