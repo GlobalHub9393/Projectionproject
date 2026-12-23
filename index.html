@@ -31,7 +31,7 @@
 @keyframes holiday-stamp-in{from{transform:rotate(-18deg) scale(1.6);opacity:.1}to{transform:rotate(-5deg) scale(1);opacity:1}}
 .holiday-coach-tip{margin:8px 0 0;font-size:13px;color:#523a2b}.holiday-card details{margin-top:9px}.holiday-card summary{cursor:pointer;font-weight:700}
 .holiday-stat-list{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin:8px 0 0}.holiday-stat-list dt,.holiday-stat-list dd{margin:0}
-.holiday-actor{position:absolute;z-index:3;right:4px;top:-34px;width:48px;height:72px;pointer-events:none;animation:holiday-slide .72s both ease-in-out}
+.holiday-actor{position:absolute;z-index:3;right:4px;top:-34px;width:48px;height:72px;pointer-events:none;animation:holiday-slide 2.6s both ease-in-out}
 .holiday-actor .body{position:absolute;width:42px;height:29px;border:2px solid #b3d2d4;border-radius:50%;background:#edfaff;left:4px;bottom:1px}
 .holiday-actor .face{position:absolute;left:7px;top:20px;width:35px;height:31px;border:2px solid #b3d2d4;border-radius:50%;background:#fff}
 .holiday-actor .hat{position:absolute;z-index:1;left:10px;top:7px;width:28px;height:18px;background:#19252c;border-bottom:4px solid #c72f40;border-radius:4px 4px 0 0;transform:rotate(-9deg)}
@@ -643,8 +643,8 @@ function playHolidayParade(type){
    holiday.timers.push(setTimeout(()=>{
     stamp.classList.remove('just-stamped');
     requestAnimationFrame(()=>stamp.classList.add('just-stamped'));
-   },435));
-  },i*400));
+   },1500));
+  },i*900));
  });
 }
 
