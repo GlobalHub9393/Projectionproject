@@ -690,7 +690,7 @@ function funExtrasHtml(clock){
  '<article class="fun-card"><h2>Spin today\'s challenge</h2><p class="fun-challenge" id="funChallenge">Tap spin. No take-backs.</p><div class="holiday-actions"><button type="button" data-fun-spin>Spin challenge</button><button type="button" data-fun-confetti>Confetti cannon</button></div></article>'+
  funQuestsHtml()+
  '<article class="fun-card"><h2>Catch the Green Checks</h2><div class="fun-game-head"><span id="funScore">Score 0</span><span class="fun-combo" id="funCombo"></span><span id="funTimer">20s</span><span id="funBest"></span></div><div class="fun-arena" id="funArena"><p style="color:#dff3e4;text-align:center;padding:110px 16px;margin:0">Tap green checks ✓ and gold stars ★.<br>Avoid red chargebacks ✕.</p></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-fun-game>Start 20-second round</button></div></article>'+
- '<article class="fun-card" id="faceCard"><h2>🧱 Facing Frenzy</h2><div class="fun-game-head"><span id="faceScore">Faced 0</span><span id="faceTimer">0.0s</span><span id="faceBest"></span></div><p class="muted">Three walls. Face every crooked or missing case, fastest time wins. Tap a case that is already faced and you start over. Take too long and Andy stops you.</p><div class="face-wall" id="faceWall"><p style="color:#e2e8f0;grid-column:1/-1;text-align:center">Hit start. Three walls, beat your best time.</p></div><div id="faceAndy"></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-face-start>Start facing run</button><button type="button" data-face-full>Full screen</button></div></article>'+
+ '<article class="fun-card" id="faceCard"><h2>🧱 Facing Frenzy</h2><div class="fun-game-head"><span id="faceScore">Faced 0</span><span id="faceTimer">0.0s</span><span id="faceBest"></span></div><p class="muted">Three walls. Face every crooked or missing case, fastest time wins. Tap a case that is already faced and it costs you 2 seconds. Take too long and Andy stops you.</p><div class="face-wall" id="faceWall"><p style="color:#e2e8f0;grid-column:1/-1;text-align:center">Hit start. Three walls, beat your best time.</p></div><div id="faceAndy"></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-face-start>Start facing run</button><button type="button" data-face-full>Full screen</button></div></article>'+
  '<article class="fun-card"><h2>🔎 Next Up Inspector</h2><div class="fun-game-head"><span id="nuScore">Streak 0</span><span id="nuLives">Tries ♥♥♥</span><span id="nuBest"></span></div><p class="muted">Next Up trade-ins have to be perfect. Accept only flawless phones. One wrong call and you lose commission.</p><div id="nuStage"><p class="nu-label">Hit start and inspect like your commission depends on it. It does.</p></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-nu-start>Start inspecting</button><button type="button" data-nu-accept hidden>✓ Accept — perfect</button><button type="button" data-nu-reject hidden>✕ Reject — flawed</button></div></article>'+
 '<article class="fun-card"><h2>📦 Cardboard Cleanup</h2><p class="cleanup-status" id="cbStatus">Tap each box to break it down, then drag the flat cardboard into the dumpster.</p><div class="cleanup-arena" id="cbArena"><div class="shelf"></div><div class="shelf two"></div><div class="cb-dumpster" id="cbDumpster"><div class="lid"></div><div class="bin">DUMPSTER</div></div></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-cb-reset>New pile of boxes</button></div><p class="muted">Real-life reminder: break down the cardboard and make the dumpster run.</p></article>'+
  '<article class="fun-card"><h2>🧽 Spray &amp; Slay: Table Duty</h2><p class="cleanup-status" id="tblStatus">Germs on the table. Hit spray first, then drag your finger or mouse to wipe them away.</p><div class="table-arena" id="tblArena"><div class="table-top" id="tblTop"></div><div class="spray-mist" id="tblMist"></div><div class="wipe-cloth" id="tblCloth">🧽</div></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-tbl-spray>💨 Spray the table</button><button type="button" data-tbl-reset>Germs come back</button></div><p class="muted">Real-life reminder: spray and wipe the tables down.</p></article>'+
@@ -1265,9 +1265,10 @@ function faceEnd(finished){
  $('faceAndy').innerHTML='<div class="andy-wrap"><div aria-hidden="true"><div class="andy"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div><div class="andy-jacket"></div></div><div><strong>Andy grade: '+grade+'</strong><p class="muted" style="margin:4px 0 0">'+msg+'</p></div></div>';
  if(finished&&typeof funConfetti==='function')funConfetti();
 }
-function faceMisclick(){
- $('faceAndy').innerHTML='<p class="nu-label">That case was already faced — start over!</p>';
- faceStart();
+function faceMisclick(caseEl){
+ faceState.startAt-=2000;
+ if(caseEl){caseEl.style.outline='3px solid #ef4444';setTimeout(()=>caseEl.style.outline='',350)}
+ $('faceAndy').innerHTML='<p class="nu-label">Already faced — +2 seconds.</p>';
 }
 /* Next Up Inspector */
 const nuState={streak:0,lives:3,perfect:true,playing:false,timer:null,deadline:0};
@@ -1361,7 +1362,7 @@ document.addEventListener('click',event=>{
  if(event.target.closest('[data-face-full]')){const card=$('faceCard');if(card&&card.requestFullscreen)card.requestFullscreen().catch(()=>{})}
  const faceCase=event.target.closest('[data-face-case]');
  if(faceCase&&faceState.playing){
-  if(faceCase.dataset.faceCase!=='bad'||faceCase.classList.contains('faced')){faceMisclick()}
+  if(faceCase.dataset.faceCase!=='bad'||faceCase.classList.contains('faced')){faceMisclick(faceCase)}
   else{
    faceCase.classList.remove('crooked','crooked2','missing');faceCase.classList.add('faced');
    faceState.faced++;faceState.left--;
