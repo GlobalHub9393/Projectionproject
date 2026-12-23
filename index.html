@@ -359,7 +359,10 @@ const OBJECTIONS=[
  {q:'“What if I move?”',right:'“It moves with you. Plug it in at the new place and check the address — no install appointment.”',wrong:['“Then you are stuck with it forever.”','“Moving is overrated.”']},
  {q:'“I tried wireless internet before, it was bad.”',right:'“Fair. That is why we check the address first and you get a trial — if your house says no, we do not force it.”',wrong:['“That was then, this is magic now.”','“You probably used it wrong.”']},
  {q:'“Just give me the price.”',right:'“Straight price, no install fee games — and let me check if your plan gets it discounted.”',wrong:['“Price is a surprise at checkout.”','“If you have to ask, it is too much.”']}
+ {q:'“I already have Xfinity.”',right:'“Perfect, then you know what you pay. Let me check your address and your bill — if AIA is not cheaper or simpler, keep Xfinity and I will tell you.”',wrong:['“Xfinity is garbage, cancel it today.”','“Then you definitely need a second internet.”']},
+ {q:'“I gotta ask my wife.”',right:'“Of course. Let me check the address and write the exact price down so you are not guessing when you ask her — green check, price, trial, all on paper.”',wrong:['“Just buy it, she will love the surprise bill.”','“Wives always say no, so decide now.”']},
 ];
+
 function pongServe(){
  const item=OBJECTIONS[Math.floor(Math.random()*OBJECTIONS.length)];
  pong.objection=item.q;pong.counter=item.right;
