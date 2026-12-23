@@ -299,14 +299,14 @@ body.dark .coach-mult.low{background:#4a2620;color:#ff9e8c}
 .face-wall{grid-template-columns:repeat(9,1fr);gap:5px;min-height:0}
 .face-case{aspect-ratio:.72;border-radius:5px;padding:0}
 .face-case.golden{box-shadow:0 0 0 3px #facc15,0 0 14px #facc15}
-.andy-track{position:relative;height:118px;margin-top:10px;overflow:hidden;border-radius:14px;background:linear-gradient(180deg,rgba(56,189,248,.18),rgba(56,189,248,.04))}
+.andy-track{position:relative;height:142px;margin-top:10px;overflow:hidden;border-radius:14px;background:linear-gradient(180deg,rgba(56,189,248,.18),rgba(56,189,248,.04))}
 .andy-walker{position:absolute;bottom:8px;left:0;transition:left .25s linear;text-align:center}
 .andy-walker .andy{margin:0 auto}
 .andy-legs{display:flex;justify-content:center;gap:10px;margin-top:-4px}
 .andy-leg{width:9px;height:26px;background:#1f2937;border-radius:5px;transform-origin:top center;animation:andyStep .38s ease-in-out infinite alternate}
 .andy-leg.r{animation-delay:.19s}
 @keyframes andyStep{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
-.andy-bubble{position:absolute;bottom:96px;left:8px;max-width:230px;background:#fff;color:#111827;border-radius:14px;padding:7px 10px;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.andy-bubble{position:absolute;bottom:100px;left:8px;z-index:5;max-width:230px;background:#fff;color:#111827;border-radius:14px;padding:7px 10px;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .andy-bubble::after{content:"";position:absolute;left:26px;bottom:-7px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
 @media(prefers-reduced-motion:reduce){.andy-leg{animation:none}}
 
