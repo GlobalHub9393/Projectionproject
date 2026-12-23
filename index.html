@@ -1270,7 +1270,7 @@ function faceMisclick(){
  faceStart();
 }
 /* Next Up Inspector */
-const nuState={streak:0,lives:3,perfect:true,playing:false};
+const nuState={streak:0,lives:3,perfect:true,playing:false,timer:null,deadline:0};
 const NU_DEFECTS=[
  ['crack','Cracked screen'],['pixels','Dead pixels'],['camera','Broken camera'],
  ['crack','Cracked back glass'],['pixels','Burn-in / dead pixels'],['camera','Camera lens shattered']
@@ -1298,9 +1298,36 @@ function nuNext(){
   '<span class="nu-cam'+(!nuState.perfect&&defect[0]==='camera'?' broken':'')+'"></span>'+
   (!nuState.perfect&&defect[0]==='crack'?'<span class="nu-crack"></span>':'')+
   (!nuState.perfect&&defect[0]==='pixels'?'<span class="nu-pixels"></span>':'')+
-  '</div><p class="nu-model">'+phone.model+'</p><p class="nu-label">Perfect or flawed? No timer — inspect it right.</p>';
+  '</div><p class="nu-model">'+phone.model+'</p><p class="nu-label">Perfect or flawed? Beat the clock.</p>';
  $('nuScore').textContent='Streak '+nuState.streak;
  $('nuLives').textContent='Tries '+'♥'.repeat(Math.max(0,nuState.lives))+'♡'.repeat(Math.max(0,3-nuState.lives));
+ clearInterval(nuState.timer);
+ const limit=Math.max(4,10-Math.floor(nuState.streak/3));
+ nuState.deadline=performance.now()+limit*1000;
+ const label=stage.querySelector('.nu-label');
+ nuState.timer=setInterval(()=>{
+  const left=Math.max(0,(nuState.deadline-performance.now())/1000);
+  if(label)label.textContent='Perfect or flawed? '+left.toFixed(1)+'s';
+  if(left<=0){clearInterval(nuState.timer);nuTimeout()}
+ },100);
+}
+function nuTimeout(){
+ if(!nuState.playing)return;
+ nuState.lives--;
+ const why='Too slow — customer walked. '+(nuState.perfect?'That one was perfect.':'That phone had: '+nuState.defect[1]+'.');
+ if(nuState.lives<=0){
+  nuState.playing=false;
+  const best=Math.max(Number(localStorage.getItem('nu-best')||0),nuState.streak);
+  localStorage.setItem('nu-best',String(best));nuBest();
+  $('nuStage').innerHTML='<p class="nu-label">💸 Commission lost.</p><p class="muted" style="text-align:center">'+why+'<br>Final streak: '+nuState.streak+'.</p>';
+  $('nuLives').textContent='Tries ♡♡♡';
+  document.querySelector('[data-nu-accept]').hidden=true;
+  document.querySelector('[data-nu-reject]').hidden=true;
+  return;
+ }
+ $('nuStage').innerHTML='<p class="nu-label">⏰ Too slow — commission hit.</p><p class="muted" style="text-align:center">'+why+'<br>'+nuState.lives+' tr'+(nuState.lives===1?'y':'ies')+' left.</p>';
+ $('nuLives').textContent='Tries '+'♥'.repeat(nuState.lives)+'♡'.repeat(3-nuState.lives);
+ setTimeout(()=>{if(nuState.playing)nuNext()},1400);
 }
 function nuStart(){
  nuState.streak=0;nuState.lives=3;nuState.playing=true;
@@ -1310,6 +1337,7 @@ function nuStart(){
 }
 function nuGuess(accept){
  if(!nuState.playing)return;
+ clearInterval(nuState.timer);
  const right=accept===nuState.perfect;
  if(right){nuState.streak++;nuNext();return}
  nuState.lives--;
