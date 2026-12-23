@@ -363,7 +363,7 @@ const OBJECTIONS=[
 function pongServe(){
  const [obj,counter]=OBJECTIONS[Math.floor(Math.random()*OBJECTIONS.length)];
  pong.objection=obj;pong.counter=counter;
- const el=$('pongObjection');if(el)el.textContent='Andy: '+obj;
+ const el=$('pongObjection');if(el)el.textContent='Customer: '+obj;
 }
 const pong={playing:false,you:0,andy:0,py:120,ay:120,bx:180,by:150,vx:3,vy:2,raf:null};
 function pongDraw(){
@@ -373,7 +373,7 @@ function pongDraw(){
  x.fillStyle='#22c55e';x.fillRect(12,pong.py,10,64);
  x.fillStyle='#e5e7eb';x.fillRect(338,pong.ay,10,64);
  x.font='24px system-ui';x.fillText('✓',pong.bx-8,pong.by+8);
- x.font='700 15px system-ui';x.fillStyle='#fff';x.fillText('YOU',18,24);x.fillText('ANDY',300,24);if(pong.objection){x.font='700 13px system-ui';x.fillStyle='#fde68a';const label=pong.objection.replace(/[“”]/g,'');x.fillText(label,Math.max(34,Math.min(360-34-label.length*7,pong.bx-40)),Math.max(20,pong.by-18))}
+ x.font='700 15px system-ui';x.fillStyle='#fff';x.fillText('YOU',18,24);x.fillText('CUSTOMER',268,24);if(pong.objection){x.font='700 13px system-ui';x.fillStyle='#fde68a';const label=pong.objection.replace(/[“”]/g,'');x.fillText(label,Math.max(34,Math.min(360-34-label.length*7,pong.bx-40)),Math.max(20,pong.by-18))}
 }
 function pongStep(){
  if(!pong.playing)return;
@@ -385,9 +385,9 @@ function pongStep(){
  if(pong.bx<30&&pong.by>pong.py&&pong.by<pong.py+64){const el=$('pongObjection');if(el&&pong.counter)el.textContent=pong.counter;funSay('Objection countered.');pong.vx=Math.abs(pong.vx)*1.05;pong.vy+=((pong.by-(pong.py+32))/32)*2.2;funBeep(660,.06,'square',.04)}
  if(pong.bx>330&&pong.by>pong.ay&&pong.by<pong.ay+64){pong.vx=-Math.abs(pong.vx)*1.05;pong.vy+=((pong.by-(pong.ay+32))/32)*2.2;funBeep(440,.06,'square',.04)}
  if(pong.bx<-10||pong.bx>370){
-  if(pong.bx>370){pong.you++;funSay('Point, you. Andy hates that.')}else{pong.andy++;funSay('Andy scores. Sell more AIA.')}
-  $('pongScore').textContent='You '+pong.you+' · Andy '+pong.andy;
-  if(pong.you>=5||pong.andy>=5){pong.playing=false;$('pongScore').textContent=(pong.you>=5?'🏆 You beat Andy ':'Andy wins ')+pong.you+'–'+pong.andy+(pong.you>=5?'. Legend.':' . Run it back.');if(pong.you>=5)funConfetti();pongDraw();return}
+  if(pong.bx>370){pong.you++;funSay('Point, you. Objection handled.')}else{pong.andy++;funSay('Objection wins that one. Run it back.')}
+  $('pongScore').textContent='You '+pong.you+' · Customer '+pong.andy;
+  if(pong.you>=5||pong.andy>=5){pong.playing=false;$('pongScore').textContent=(pong.you>=5?'🏆 You handled the customer ':'Customer wins ')+pong.you+'–'+pong.andy+(pong.you>=5?'. Legend.':' . Run it back.');if(pong.you>=5)funConfetti();pongDraw();return}
   pongServe();pong.bx=180;pong.by=150;pong.vx=-3*(1+(pong.you+pong.andy)*.08);pong.vy=Math.random()*4-2;
  }
  pongDraw();pong.raf=requestAnimationFrame(pongStep);
@@ -395,7 +395,7 @@ function pongStep(){
 function pongStart(){
  cancelAnimationFrame(pong.raf);
  Object.assign(pong,{playing:true,you:0,andy:0,py:118,ay:118,bx:180,by:150,vx:3.2,vy:2});
- $('pongScore').textContent='You 0 · Andy 0';pongServe();
+ $('pongScore').textContent='You 0 · Customer 0';pongServe();
  const c=$('pongCanvas');
  if(c&&!c.dataset.bound){c.dataset.bound='1';const move=e=>{const r=c.getBoundingClientRect();const y=(e.touches?e.touches[0].clientY:e.clientY)-r.top;pong.py=Math.max(0,Math.min(236,y/r.height*300-32))};c.addEventListener('pointermove',move);c.addEventListener('pointerdown',move)}
  pongStep();
@@ -857,7 +857,7 @@ function funExtrasHtml(clock){
  '<article class="fun-card" id="faceCard"><h2>🧱 Facing Frenzy</h2><div class="fun-game-head"><span id="faceScore">Faced 0</span><span id="faceTimer">0.0s</span><span id="faceBest"></span></div><p class="muted">One 9×9 wall. Face every crooked or missing case before Andy walks in. Golden case takes 2 seconds off. Tap an already-faced case and it adds 2 seconds.</p><div class="face-wall" id="faceWall"><p style="color:#e2e8f0;grid-column:1/-1;text-align:center">Hit start. Andy is on his way.</p></div><div class="andy-track" id="faceTrack" hidden><div class="andy-bubble" id="faceBubble">Coming to check the wall…</div><div class="andy-walker" id="faceWalker"><div class="andy"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div><div class="andy-jacket"></div><div class="andy-legs"><span class="andy-leg"></span><span class="andy-leg r"></span></div></div></div><div id="faceAndy"></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-face-start>Start facing run</button></div></article>'+
  '<article class="fun-card"><h2>📦 Cardboard Cleanup</h2><p class="cleanup-status" id="cbStatus">Tap each box to break it down, then drag the flat cardboard into the dumpster.</p><div class="cleanup-arena" id="cbArena"><div class="shelf"></div><div class="shelf two"></div><div class="cb-dumpster" id="cbDumpster"><div class="lid"></div><div class="bin">DUMPSTER</div></div></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-cb-reset>New pile of boxes</button></div><p class="muted">Real-life reminder: break down the cardboard and make the dumpster run.</p></article>'+
  '<article class="fun-card"><h2>🧽 Spray &amp; Slay: Table Duty</h2><p class="cleanup-status" id="tblStatus">Germs on the table. Hit spray first, then drag your finger or mouse to wipe them away.</p><div class="table-arena" id="tblArena"><div class="table-top" id="tblTop"></div><div class="spray-mist" id="tblMist"></div><div class="wipe-cloth" id="tblCloth">🧽</div></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-tbl-spray>💨 Spray the table</button><button type="button" data-tbl-reset>Germs come back</button></div><p class="muted">Real-life reminder: spray and wipe the tables down.</p></article>'+
- '<article class="fun-card"><h2>🏓 Objection Pong vs Andy</h2><p class="muted">Andy serves objections. Counter every one with your paddle. First to 5 — miss one and the objection wins the point.</p><p class="bundle-order" id="pongObjection">Hit serve. Andy is warming up an objection…</p><canvas id="pongCanvas" width="360" height="300" style="width:100%;border-radius:14px;background:#0f2e2a;touch-action:none;display:block"></canvas><div class="holiday-actions" style="margin-top:10px"><button type="button" data-pong-start>Serve it</button></div><p class="muted" id="pongScore">You 0 · Andy 0</p></article>'+
+ '<article class="fun-card"><h2>🏓 Objection Pong vs the Customer</h2><p class="muted">The customer serves objections. Counter every one with your paddle. First to 5 — miss one and the objection wins the point.</p><p class="bundle-order" id="pongObjection">Hit serve. A customer just walked in…</p><canvas id="pongCanvas" width="360" height="300" style="width:100%;border-radius:14px;background:#0f2e2a;touch-action:none;display:block"></canvas><div class="holiday-actions" style="margin-top:10px"><button type="button" data-pong-start>Serve it</button></div><p class="muted" id="pongScore">You 0 · Customer 0</p></article>'+
  '<article class="fun-card"><h2>🧱 Tetris: Case Stack</h2><p class="muted">Stack the cases. Clear lines. Do not let the wall reach the top.</p><canvas id="tetrisCanvas" width="300" height="420" style="width:min(300px,100%);margin:0 auto;border-radius:14px;background:#111827;touch-action:none;display:block"></canvas><div class="holiday-actions" style="margin-top:10px;justify-content:center"><button type="button" data-tetris="left">◀</button><button type="button" data-tetris="rotate">⟳</button><button type="button" data-tetris="right">▶</button><button type="button" data-tetris="down">▼</button><button type="button" data-tetris="drop">Drop</button><button type="button" data-tetris-start>Start</button></div><p class="muted" id="tetrisScore" style="text-align:center">Score 0 · Lines 0</p></article>'+
  '</div>';
 }
