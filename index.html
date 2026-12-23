@@ -1534,7 +1534,7 @@ function pongChoice(choice){
  if(!pong.playing||pong.mode!=='objection')return;
  const el=$('pongObjection');
  if(choice===pong.counter){
-  pong.bx=42;pong.vx=Math.abs(pong.vx)+.6;pong.vy=(Math.random()*4-2);
+  pong.bx=42;pong.vx=10;pong.needServe=true;pong.vy=(Math.random()*4-2);
   if(el)el.textContent='✅ Countered: '+pong.counter;
   funBeep(880,.1,'square',.05);funSay('Right counter. Ball back.');
   const box=$('pongChoices');if(box)box.innerHTML='';
@@ -1565,7 +1565,7 @@ function pongStep(){
  pong.ay+=Math.max(-speed,Math.min(speed,(pong.by-32)-pong.ay));
  pong.ay=Math.max(0,Math.min(236,pong.ay));
  if(pong.bx<30&&pong.by>pong.py&&pong.by<pong.py+64){if(pong.mode==='plain'){const el=$('pongObjection');if(el)el.textContent='Nice return.'}pong.vx=Math.abs(pong.vx)*1.05;pong.vy+=((pong.by-(pong.py+32))/32)*2.2;funBeep(660,.06,'square',.04)}
- if(pong.bx>330&&pong.by>pong.ay&&pong.by<pong.ay+64){pong.vx=-Math.abs(pong.vx)*1.05;pong.vy+=((pong.by-(pong.ay+32))/32)*2.2;funBeep(440,.06,'square',.04)}
+ if(pong.bx>330&&pong.by>pong.ay&&pong.by<pong.ay+64){if(pong.mode==='objection'&&pong.needServe){pong.needServe=false;pongServe()}pong.vx=-Math.max(5,Math.abs(pong.vx)*.75);pong.vy+=((pong.by-(pong.ay+32))/32)*2.2;funBeep(440,.06,'square',.04)}
  if(pong.bx<-10||pong.bx>370){
   if(pong.bx>370){pong.you++;funSay('Point, you. Objection handled.')}else{pong.andy++;funSay('Objection wins that one. Run it back.')}
   $('pongScore').textContent='You '+pong.you+' · Customer '+pong.andy;
