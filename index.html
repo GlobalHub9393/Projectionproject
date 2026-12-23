@@ -1412,9 +1412,10 @@ function renderHoliday(play=false){
  const buttons=S.local==='bm'?'<div class="holiday-actions">'+[{rep_id:'store',display_name:'Browns Mills'},...people].map(p=>'<button type="button" data-holiday-select="'+esc(p.rep_id)+'" aria-pressed="'+(holiday.selected===p.rep_id)+'">'+esc(p.display_name)+'</button>').join('')+'</div>':'';
  board.innerHTML='<div class="holiday-lights">'+holidayLights()+'</div><div class="holiday-head"><div><h1>Fun mode · Holiday whiteboard</h1><p>'+esc(clock.date?'Through '+clock.date:'Awaiting first report')+'</p></div><div class="holiday-actions"><button type="button" data-holiday-play>Send in Jack</button><button type="button" data-fun-confetti>Confetti</button><button type="button" data-fun-hype>HYPE MODE</button><button type="button" data-fun-sound aria-pressed="false">Sound: off</button></div></div>'+
   '<aside class="holiday-coaching"><strong>Routine visit? Offer a quick account audit.</strong><span>'+esc(holidayFallbackCoaching)+'</span>'+minimums+'</aside>'+buttons+
-  funExtrasHtml(clock)+holidayStoreCard(clock)+'<div class="holiday-reps">'+people.map(p=>holidayRepCard(p,clock)).join('')+'</div>';
+  holidayStoreCard(clock)+'<div class="holiday-reps">'+people.map(p=>holidayRepCard(p,clock)).join('')+'</div>'+
+  '<h2 style="margin:26px 0 4px">🎮 Games</h2><p class="muted" style="margin:0 0 12px">Coaching, but make it silly.</p>'+funExtrasHtml(clock);
  const replay=board.querySelector('[data-holiday-play]');
- replay.disabled=!Array.from(board.querySelectorAll('[data-holiday-stamp="gap"]')).some(stamp=>stamp.offsetParent);
+ replay.disabled=false;
  funInitCleanup();funInitTable();
  if(play)playHolidayParade('all');
 }
@@ -1429,7 +1430,7 @@ function selectHolidaySubject(id){
 $('holidayBoard').addEventListener('click',event=>{
  const select=event.target.closest('[data-holiday-select]');
  if(select)selectHolidaySubject(select.dataset.holidaySelect);
- if(event.target.closest('[data-holiday-play]'))playHolidayParade('gap');
+ if(event.target.closest('[data-holiday-play]')){playHolidayParade('all');funConfetti();funSay('Jack is in the building. Everybody sell.')} 
  if(event.target.closest('[data-fun-confetti]'))funConfetti();
  if(event.target.closest('[data-fun-spin]')){
   const el=$('funChallenge');let spins=0;el.classList.add('spinning');el.classList.remove('landed');
