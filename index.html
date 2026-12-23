@@ -349,21 +349,46 @@ body.dark .coach-mult.low{background:#4a2620;color:#ff9e8c}
 /* Pong vs Andy + Tetris: Case Stack */
 
 const OBJECTIONS=[
- ['“Too expensive.”','Counter: “Let me rerate you first — most people save enough to cover it.”'],
- ['“I’ll think about it.”','Counter: “Totally fair. What part do you want to think through — price or coverage?”'],
- ['“My bill is fine.”','Counter: “Then a quick audit costs you nothing. If it is fine, I will tell you.”'],
- ['“I don’t have time.”','Counter: “Two minutes while I ring you up. That is the whole pitch.”'],
- ['“Online is cheaper.”','Counter: “Same price here, plus I set it up and you leave working.”'],
- ['“I don’t need insurance.”','Counter: “Nobody does — until the screen cracks. It is the cheap month, not the expensive day.”'],
- ['“Next Up is a scam.”','Counter: “It is just early upgrade math. If you keep phones 3 years, skip it — I will say so.”'],
- ['“Just the phone.”','Counter: “You got it. Case and screen today save the return trip when it drops.”'],
- ['“My trade-in is worth more.”','Counter: “Let me check the promo value before you decide — it is usually the bigger number.”'],
- ['“I’ll do it next visit.”','Counter: “Promo ends before then. Lock it today, decide with the full picture.”']
+ {q:'“I don’t need internet, I have my phone.”',right:'“AIA is for the house — TV, cameras, everyone at once, no hotspot cap.”',wrong:['“You are right, phones do everything.”','“It is basically the same thing, just buy it.”']},
+ {q:'“My cable internet is fine.”',right:'“What do you pay now? Most people I rerate save enough that AIA rides inside the savings.”',wrong:['“Cable is always worse, trust me.”','“Fine is not great, just switch.”']},
+ {q:'“Will it even work at my house?”',right:'“Let me check your address — green check means it works there, and there is a trial to prove it.”',wrong:['“Probably. Most houses are fine.”','“If not, just bring it back sometime.”']},
+ {q:'“It sounds slow.”',right:'“For streaming, cameras and work calls it handles the house. Heavy gaming house? I will tell you to keep cable.”',wrong:['“It is the fastest internet there is.”','“Speed does not matter anyway.”']},
+ {q:'“Another bill? No thanks.”',right:'“Let me look at your current bill first — the goal is AIA inside what you already pay, not on top.”',wrong:['“It is only money.”','“Everyone needs another bill.”']},
+ {q:'“I just came in for a phone.”',right:'“Perfect, two-minute address check while I ring you up. Green check or not, you will know.”',wrong:['“Phones are boring, buy internet.”','“You cannot leave without it.”']},
+ {q:'“My landlord handles internet.”',right:'“Then AIA is yours — no install, no landlord permission, take it when you move.”',wrong:['“Ask your landlord to buy it.”','“Renters cannot have internet.”']},
+ {q:'“What if I move?”',right:'“It moves with you. Plug it in at the new place and check the address — no install appointment.”',wrong:['“Then you are stuck with it forever.”','“Moving is overrated.”']},
+ {q:'“I tried wireless internet before, it was bad.”',right:'“Fair. That is why we check the address first and you get a trial — if your house says no, we do not force it.”',wrong:['“That was then, this is magic now.”','“You probably used it wrong.”']},
+ {q:'“Just give me the price.”',right:'“Straight price, no install fee games — and let me check if your plan gets it discounted.”',wrong:['“Price is a surprise at checkout.”','“If you have to ask, it is too much.”']}
 ];
 function pongServe(){
- const [obj,counter]=OBJECTIONS[Math.floor(Math.random()*OBJECTIONS.length)];
- pong.objection=obj;pong.counter=counter;
- const el=$('pongObjection');if(el)el.textContent='Customer: '+obj;
+ const item=OBJECTIONS[Math.floor(Math.random()*OBJECTIONS.length)];
+ pong.objection=item.q;pong.counter=item.right;
+ const el=$('pongObjection');if(el)el.textContent='Customer: '+item.q;
+ const box=$('pongChoices');
+ if(box){
+  if(pong.mode==='plain'){box.innerHTML=''}
+  else{
+   const options=[item.right,...item.wrong].sort(()=>Math.random()-.5);
+   box.innerHTML=options.map(o=>'<button type="button" class="bundle-item" data-pong-choice="'+o.replace(/"/g,'&quot;')+'" style="text-align:left">'+o+'</button>').join('');
+  }
+ }
+}
+function pongChoice(choice){
+ if(!pong.playing||pong.mode!=='objection')return;
+ const el=$('pongObjection');
+ if(choice===pong.counter){
+  pong.bx=42;pong.vx=Math.abs(pong.vx)+.6;pong.vy=(Math.random()*4-2);
+  if(el)el.textContent='✅ Countered: '+pong.counter;
+  funBeep(880,.1,'square',.05);funSay('Right counter. Ball back.');
+  const box=$('pongChoices');if(box)box.innerHTML='';
+ }else{
+  pong.andy++;
+  if(el)el.textContent='❌ Wrong counter. Right one: '+pong.counter;
+  $('pongScore').textContent='You '+pong.you+' · Customer '+pong.andy;
+  funSay('Objection wins that one.');
+  if(pong.andy>=5){pong.playing=false;$('pongScore').textContent='Customer wins '+pong.you+'–'+pong.andy+'. Run it back.';return}
+  pong.bx=180;pong.by=150;pong.vx=-3.2;pong.vy=2;pongServe();
+ }
 }
 const pong={playing:false,you:0,andy:0,py:120,ay:120,bx:180,by:150,vx:3,vy:2,raf:null};
 function pongDraw(){
@@ -377,12 +402,12 @@ function pongDraw(){
 }
 function pongStep(){
  if(!pong.playing)return;
- pong.bx+=pong.vx;pong.by+=pong.vy;
+ pong.bx+=pong.vx;pong.by+=pong.vy;if(pong.mode==='objection')pong.py=Math.max(0,Math.min(236,pong.by-32));
  if(pong.by<14||pong.by>286)pong.vy*=-1;
  const speed=2.6+(pong.you+pong.andy)*.25;
  pong.ay+=Math.max(-speed,Math.min(speed,(pong.by-32)-pong.ay));
  pong.ay=Math.max(0,Math.min(236,pong.ay));
- if(pong.bx<30&&pong.by>pong.py&&pong.by<pong.py+64){const el=$('pongObjection');if(el&&pong.counter)el.textContent=pong.counter;funSay('Objection countered.');pong.vx=Math.abs(pong.vx)*1.05;pong.vy+=((pong.by-(pong.py+32))/32)*2.2;funBeep(660,.06,'square',.04)}
+ if(pong.bx<30&&pong.by>pong.py&&pong.by<pong.py+64){if(pong.mode==='plain'){const el=$('pongObjection');if(el)el.textContent='Nice return.'}pong.vx=Math.abs(pong.vx)*1.05;pong.vy+=((pong.by-(pong.py+32))/32)*2.2;funBeep(660,.06,'square',.04)}
  if(pong.bx>330&&pong.by>pong.ay&&pong.by<pong.ay+64){pong.vx=-Math.abs(pong.vx)*1.05;pong.vy+=((pong.by-(pong.ay+32))/32)*2.2;funBeep(440,.06,'square',.04)}
  if(pong.bx<-10||pong.bx>370){
   if(pong.bx>370){pong.you++;funSay('Point, you. Objection handled.')}else{pong.andy++;funSay('Objection wins that one. Run it back.')}
@@ -392,7 +417,7 @@ function pongStep(){
  }
  pongDraw();pong.raf=requestAnimationFrame(pongStep);
 }
-function pongStart(){
+function pongStart(mode='objection'){pong.mode=mode;
  cancelAnimationFrame(pong.raf);
  Object.assign(pong,{playing:true,you:0,andy:0,py:118,ay:118,bx:180,by:150,vx:3.2,vy:2});
  $('pongScore').textContent='You 0 · Customer 0';pongServe();
@@ -857,8 +882,8 @@ function funExtrasHtml(clock){
  '<article class="fun-card" id="faceCard"><h2>🧱 Facing Frenzy</h2><div class="fun-game-head"><span id="faceScore">Faced 0</span><span id="faceTimer">0.0s</span><span id="faceBest"></span></div><p class="muted">One 9×9 wall. Face every crooked or missing case before Andy walks in. Golden case takes 2 seconds off. Tap an already-faced case and it adds 2 seconds.</p><div class="face-wall" id="faceWall"><p style="color:#e2e8f0;grid-column:1/-1;text-align:center">Hit start. Andy is on his way.</p></div><div class="andy-track" id="faceTrack" hidden><div class="andy-bubble" id="faceBubble">Coming to check the wall…</div><div class="andy-walker" id="faceWalker"><div class="andy"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div><div class="andy-jacket"></div><div class="andy-legs"><span class="andy-leg"></span><span class="andy-leg r"></span></div></div></div><div id="faceAndy"></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-face-start>Start facing run</button></div></article>'+
  '<article class="fun-card"><h2>📦 Cardboard Cleanup</h2><p class="cleanup-status" id="cbStatus">Tap each box to break it down, then drag the flat cardboard into the dumpster.</p><div class="cleanup-arena" id="cbArena"><div class="shelf"></div><div class="shelf two"></div><div class="cb-dumpster" id="cbDumpster"><div class="lid"></div><div class="bin">DUMPSTER</div></div></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-cb-reset>New pile of boxes</button></div><p class="muted">Real-life reminder: break down the cardboard and make the dumpster run.</p></article>'+
  '<article class="fun-card"><h2>🧽 Spray &amp; Slay: Table Duty</h2><p class="cleanup-status" id="tblStatus">Germs on the table. Hit spray first, then drag your finger or mouse to wipe them away.</p><div class="table-arena" id="tblArena"><div class="table-top" id="tblTop"></div><div class="spray-mist" id="tblMist"></div><div class="wipe-cloth" id="tblCloth">🧽</div></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-tbl-spray>💨 Spray the table</button><button type="button" data-tbl-reset>Germs come back</button></div><p class="muted">Real-life reminder: spray and wipe the tables down.</p></article>'+
- '<article class="fun-card"><h2>🏓 Objection Pong vs the Customer</h2><p class="muted">The customer serves objections. Counter every one with your paddle. First to 5 — miss one and the objection wins the point.</p><p class="bundle-order" id="pongObjection">Hit serve. A customer just walked in…</p><canvas id="pongCanvas" width="360" height="300" style="width:100%;border-radius:14px;background:#0f2e2a;touch-action:none;display:block"></canvas><div class="holiday-actions" style="margin-top:10px"><button type="button" data-pong-start>Serve it</button></div><p class="muted" id="pongScore">You 0 · Customer 0</p></article>'+
- '<article class="fun-card"><h2>🧱 Tetris: Case Stack</h2><p class="muted">Stack the cases. Clear lines. Do not let the wall reach the top.</p><canvas id="tetrisCanvas" width="300" height="420" style="width:min(300px,100%);margin:0 auto;border-radius:14px;background:#111827;touch-action:none;display:block"></canvas><div class="holiday-actions" style="margin-top:10px;justify-content:center"><button type="button" data-tetris="left">◀</button><button type="button" data-tetris="rotate">⟳</button><button type="button" data-tetris="right">▶</button><button type="button" data-tetris="down">▼</button><button type="button" data-tetris="drop">Drop</button><button type="button" data-tetris-start>Start</button></div><p class="muted" id="tetrisScore" style="text-align:center">Score 0 · Lines 0</p></article>'+
+ '<article class="fun-card"><h2>🏓 Objection Pong vs the Customer</h2><p class="muted">Customer serves an AIA objection. Pick the right counter to hit it back. Wrong pick, objection wins the point. First to 5.</p><p class="bundle-order" id="pongObjection">Hit serve. A customer just walked in…</p><canvas id="pongCanvas" width="360" height="300" style="width:100%;border-radius:14px;background:#0f2e2a;touch-action:none;display:block"></canvas><div id="pongChoices" style="display:grid;gap:8px;margin-top:10px"></div><div class="holiday-actions" style="margin-top:10px"><button type="button" data-pong-start>Objection mode</button><button type="button" data-pong-plain>Just play Pong</button></div><p class="muted" id="pongScore">You 0 · Customer 0</p></article>'+
+
  '</div>';
 }
 function funConfetti(){
@@ -1622,7 +1647,10 @@ $('holidayBoard').addEventListener('click',event=>{
   spin();
  }
  if(event.target.closest('[data-fun-game]'))funStartGame();
- if(event.target.closest('[data-pong-start]'))pongStart();
+ if(event.target.closest('[data-pong-start]'))pongStart('objection');
+ if(event.target.closest('[data-pong-plain]'))pongStart('plain');
+ const pongChoiceBtn=event.target.closest('[data-pong-choice]');
+ if(pongChoiceBtn)pongChoice(pongChoiceBtn.dataset.pongChoice);
  if(event.target.closest('[data-tetris-start]'))tetStart();
  const tetBtn=event.target.closest('[data-tetris]');
  if(tetBtn){const a=tetBtn.dataset.tetris;if(a==='left')tetMove(-1,0);else if(a==='right')tetMove(1,0);else if(a==='down')tetMove(0,1);else if(a==='rotate')tetRotate();else if(a==='drop'){while(tetMove(0,1)){}}}
